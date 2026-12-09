@@ -64,6 +64,13 @@
     const pageRoot = document.body;
     collectRevealTargets(pageRoot);
     document.documentElement.classList.add("motion-ready");
+    // Never leave content hidden if a slow host or browser delays an observer callback.
+    window.setTimeout(() => {
+      document.querySelectorAll("[data-site-reveal]:not(.is-revealed)").forEach((element) => {
+        element.classList.add("is-revealed");
+        element.style.removeProperty("--site-reveal-delay");
+      });
+    }, 1400);
     const routeObserver = new MutationObserver((changes) => {
       changes.forEach((change) => {
         change.addedNodes.forEach(collectRevealTargets);
