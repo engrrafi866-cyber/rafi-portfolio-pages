@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://rafi-portfolio-blush.vercel.app
+Sitemap: https://rafi-portfolio-blush.vercel.app/sitemap.xml
