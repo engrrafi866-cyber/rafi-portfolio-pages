@@ -1,0 +1,67 @@
+/* Happy New Year 2027 popup — shows once per browser session on the homepage.
+   Dismiss with the X button, backdrop click, Esc key, or the Enter Site button. */
+(function () {
+  var KEY = "ny2027-popup-shown";
+  try {
+    if (sessionStorage.getItem(KEY)) return;
+  } catch (e) { /* storage unavailable: still show once for this page */ }
+
+  // Homepage only: "/" on Vercel/InfinityFree, "/rafi-portfolio/" on GitHub Pages.
+  var path = window.location.pathname.replace(/\/+$/, "");
+  if (path !== "" && path !== "/rafi-portfolio") return;
+
+  // Base-path-safe image URL, derived from this script's own URL.
+  var scriptSrc = (document.currentScript && document.currentScript.src) || "";
+  var imgSrc = scriptSrc
+    ? scriptSrc.replace(/new-year-popup\.js.*$/, "new-year-2027.svg")
+    : "new-year-2027.svg";
+
+  function show() {
+    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+
+    var backdrop = document.createElement("div");
+    backdrop.className = "ny-popup-backdrop";
+    backdrop.innerHTML =
+      '<div class="ny-popup" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 — শুভ নববর্ষ, রাফির পক্ষ থেকে শুভেচ্ছা">' +
+        '<button type="button" class="ny-popup-close" aria-label="বন্ধ করুন (Close)">&times;</button>' +
+        '<img class="ny-popup-img" src="' + imgSrc + '" alt="Happy New Year 2027 — Sending you my best wishes for an amazing year. From Rafi" />' +
+        '<button type="button" class="ny-popup-enter">সাইটে প্রবেশ করুন &rarr;</button>' +
+      "</div>";
+
+    var prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.body.appendChild(backdrop);
+    // Next frame so the fade/zoom transition runs.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { backdrop.classList.add("ny-popup-open"); });
+    });
+
+    var closeBtn = backdrop.querySelector(".ny-popup-close");
+    var enterBtn = backdrop.querySelector(".ny-popup-enter");
+    if (closeBtn) closeBtn.focus();
+
+    function close() {
+      backdrop.classList.remove("ny-popup-open");
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      setTimeout(function () {
+        if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+      }, 320);
+    }
+    function onKey(ev) {
+      if (ev.key === "Escape") close();
+    }
+    closeBtn.addEventListener("click", close);
+    enterBtn.addEventListener("click", close);
+    backdrop.addEventListener("click", function (ev) {
+      if (ev.target === backdrop) close();
+    });
+    document.addEventListener("keydown", onKey);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(show, 450); });
+  } else {
+    setTimeout(show, 450);
+  }
+})();
