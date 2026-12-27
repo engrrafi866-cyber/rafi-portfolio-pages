@@ -89,7 +89,7 @@
     });
   }
 
-  /* ---- Premium interactions: typing, progress, spotlight, counters ---- */
+  /* ---- Premium interactions: progress, spotlight, counters ---- */
   const reducedMotion = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
     : false;
@@ -124,42 +124,6 @@
   onScroll();
 
   if (!reducedMotion) {
-    // Typing effect for the hero role line
-    const typingEl = document.querySelector("[data-typing]");
-    if (typingEl) {
-      const words = typingEl.dataset.typing.split("|").filter(Boolean);
-      if (words.length > 1) {
-        let wordIndex = 0;
-        let charIndex = words[0].length;
-        let deleting = true;
-        const tick = () => {
-          const word = words[wordIndex];
-          if (deleting) {
-            charIndex -= 1;
-            typingEl.textContent = word.slice(0, charIndex);
-            if (charIndex === 0) {
-              deleting = false;
-              wordIndex = (wordIndex + 1) % words.length;
-              window.setTimeout(tick, 340);
-              return;
-            }
-            window.setTimeout(tick, 42);
-          } else {
-            const next = words[wordIndex];
-            charIndex += 1;
-            typingEl.textContent = next.slice(0, charIndex);
-            if (charIndex === next.length) {
-              deleting = true;
-              window.setTimeout(tick, 2100);
-              return;
-            }
-            window.setTimeout(tick, 78);
-          }
-        };
-        window.setTimeout(tick, 2200);
-      }
-    }
-
     // Animated counters for hero stats
     const counters = document.querySelectorAll("[data-count]");
     if (counters.length && "IntersectionObserver" in window) {
