@@ -3,27 +3,87 @@
 var script=document.currentScript;
 var base=script?script.src.replace(/\/ai-agent\.js.*$/,""):"";
 var avatar=base+"/cv-profile-photo.jpg";
-var WA="https://wa.me/8801708341448",EMAIL="engrrafi866@gmail.com";
-function link(p,label){return '<a href="'+base+p+'">'+label+"</a>";}
+var WA="https://wa.me/8801708341448",MAIL="mailto:engrrafi866@gmail.com";
+var LI="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/",BE="https://www.behance.net/rafi66",YT="https://www.youtube.com/@rs-866";
+var NBIU="https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
+function page(p){return base+p;}
+/* Button helpers: every answer is 1-2 short lines + action buttons.
+   No raw URLs, emails or phone numbers as plain text. */
+function B(icon,label,href,ext){return{icon:icon,label:label,href:href,ext:!!ext};}
+function Q(icon,label,ask){return{icon:icon,label:label,ask:ask};}
+var bWA=B("💬","WhatsApp করুন",WA,true),
+    bMail=B("✉️","ইমেইল করুন",MAIL),
+    bContact=B("📇","Contact পেজ",page("/contact/")),
+    bAbout=B("👤","About দেখুন",page("/about/")),
+    bSkills=B("🛠️","Skills দেখুন",page("/skills/")),
+    bEdu=B("🎓","Education দেখুন",page("/education/")),
+    bProj=B("💼","Projects দেখুন",page("/projects/")),
+    bBehance=B("🎨","Behance",BE,true),
+    bGallery=B("🖼️","Gallery দেখুন",page("/gallery/")),
+    bCV=B("📄","CV দেখুন",page("/cv-resume/")),
+    bCVdl=B("⬇️","CV ডাউনলোড",page("/rafi-ahammed-ullas-cv.pdf")),
+    bLI=B("in","LinkedIn",LI,true),
+    bYT=B("▶️","YouTube",YT,true);
+function btns(list){
+  if(!list||!list.length)return"";
+  return '<span class="ai-actions">'+list.map(function(b){
+    var inner='<span class="ai-action-icon">'+b.icon+'</span>'+b.label;
+    if(b.ask)return '<button type="button" class="ai-action" data-ask="'+b.ask+'">'+inner+"</button>";
+    var ext=b.ext?' target="_blank" rel="noopener"':"";
+    var dl=b.href.indexOf(".pdf")>-1?' download="Rafi-Ahammed-Ullas-CV.pdf"':"";
+    return '<a class="ai-action" href="'+b.href+'"'+ext+dl+">"+inner+"</a>";
+  }).join("")+"</span>";
+}
+function ans(text,list){return text+btns(list);}
+
 var ANSWERS=[
-{keys:["সালাম","আসসালামু","hello","hi ","হ্যালো","হাই"],text:"ওয়ালাইকুমুস সালাম! 😊 আমি রাফির এআই এজেন্ট। রাফির পরিচয়, স্কিল, শিক্ষা, প্রজেক্ট, CV বা যোগাযোগ — যেকোনো কিছু জিজ্ঞেস করুন।"},
-{keys:["ধন্যবাদ","thank"],text:"আপনাকেও ধন্যবাদ! 😊 আর কিছু জানতে চাইলে জিজ্ঞেস করুন, অথবা সরাসরি রাফির সঙ্গে যোগাযোগ করুন WhatsApp-এ: "+WA},
-{keys:["কে","পরিচয়","about","who","নাম","রাফি সম্পর্কে"],text:"রাফি আহম্মেদ উল্লাস (Rafi Ahammed Ullas) একজন Computer Operator এবং North Bengal International University (NBIU)-এর CSE শিক্ষার্থী। তিনি রাজশাহী, বাংলাদেশে থাকেন। প্রযুক্তি, ক্রিয়েটিভ কাজ আর নতুন কিছু শেখায় তার আগ্রহ।\n\nবিস্তারিত: "+link("/about/","About পেজ")},
-{keys:["স্কিল","skill","দক্ষতা","typing","টাইপিং","photoshop","illustrator","office","excel","word","powerpoint","python","design","ডিজাইন","colab"],text:"রাফির প্রধান স্কিল:\n• Computer Operation ও IT Support\n• Microsoft Word, Excel, PowerPoint\n• Adobe Photoshop ও Illustrator (Graphic Design)\n• বাংলা ও ইংরেজি টাইপিং — দুটোতেই 30 WPM\n• Python ও C (Beginner), Google Colab-এ AI coding\n\nসব স্কিল: "+link("/skills/","Skills পেজ")},
-{keys:["শিক্ষা","education","gpa","cgpa","university","বিশ্ববিদ্যালয়","diploma","ডিপ্লোমা","ssc","পড়াশোনা","student","ছাত্র"],text:"রাফির শিক্ষাগত যোগ্যতা:\n• B.Sc. in CSE — North Bengal International University (NBIU), রাজশাহী (2024 — বর্তমান)\n• Diploma in Computer Technology — Rajshahi Polytechnic Institute, CGPA 3.32/4.00\n• S.S.C. Vocational (Computer & Information Technology) — Jotraghab Bilateral High School, GPA 4.93/5.00"},
-{keys:["প্রজেক্ট","project","কাজ দেখা","portfolio website"],text:"রাফির প্রজেক্টসমূহ:\n• Portfolio Website — নিজের শিক্ষা, স্কিল ও প্রজেক্ট তুলে ধরার responsive ওয়েবসাইট\n• Graphic Design — Photoshop ও Illustrator দিয়ে কাজ (Behance-এ দেখা যাবে)\n• AI Coding in Google Colab — BDSET, Hi-Tech Park রাজশাহীতে তিন মাসের attachment-এ কাজ\n\nসব প্রজেক্ট: "+link("/projects/","Projects পেজ")},
-{keys:["গ্যালারি","gallery","ছবি","photo"],text:"রাফির ছবির গ্যালারি এখানে দেখতে পারবেন: "+link("/gallery/","Gallery পেজ")},
-{keys:["cv","resume","সিভি","রেজুমে"],text:"রাফির CV এখানে পাবেন: "+link("/cv-resume/","CV / Resume পেজ")+" — সেখান থেকে PDF ডাউনলোডও করা যাবে।"},
-{keys:["যোগাযোগ","contact","email","ইমেইল","whatsapp","হোয়াটসঅ্যাপ","phone","ফোন","নম্বর","number"],text:"রাফির সঙ্গে যোগাযোগের সবচেয়ে দ্রুত উপায় WhatsApp: 01708341448 ("+WA+")\nইমেইল: "+EMAIL+"\n\nআরো তথ্য: "+link("/contact/","Contact পেজ")},
-{keys:["চাকরি","job","hire","available","কাজের সুযোগ","opportunit","নিয়োগ"],text:"হ্যাঁ! রাফি Computer Operator পদের সুযোগের জন্য available আছেন। কাজের বিষয়ে কথা বলতে WhatsApp করুন: "+WA+" অথবা ইমেইল করুন: "+EMAIL},
-{keys:["ঠিকানা","location","রাজশাহী","rajshahi","কোথায় থাকে","address"],text:"রাফি রাজশাহী, বাংলাদেশে থাকেন।"},
-{keys:["social","সোশ্যাল","linkedin","behance","youtube","লিংকডইন"],text:"রাফির সোশ্যাল প্রোফাইল:\n• LinkedIn: https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/\n• Behance: https://www.behance.net/rafi66\n• YouTube: https://www.youtube.com/@rs-866"},
-{keys:["admission","ভর্তি","nbiu","notice","নোটিশ","waiver","ছাড়"],text:"সাইটের নোটিশ অনুযায়ী: NBIU Spring 2027 admission open আছে। SSC ও HSC ফলাফলের ভিত্তিতে undergraduate শিক্ষার্থীরা দুই সেমিস্টারের জন্য সর্বোচ্চ 100% tuition fee waiver পেতে পারেন। বিস্তারিত: https://www.nbiu.edu.bd/prospectivestudents/admission-form.html"},
-{keys:["অভিজ্ঞতা","experience","attachment","bdset","training"],text:"রাফির অভিজ্ঞতার মধ্যে আছে BDSET, Hi-Tech Park রাজশাহীতে তিন মাসের industrial attachment (2026), যেখানে তিনি Google Colab-এ AI coding নিয়ে কাজ করে ভালো ফল করেছেন। এছাড়া Graphic Design-এও তার কাজের অভিজ্ঞতা আছে।"}
+{keys:["সালাম","আসসালামু","hello","hi ","হ্যালো","হাই"],
+ text:"ওয়ালাইকুমুস সালাম! 😊 কী জানতে চান?",
+ btns:[Q("👤","রাফি কে?","রাফি কে?"),Q("🛠️","স্কিল","তার স্কিল কী কী?"),bCV,bWA]},
+{keys:["ধন্যবাদ","thank"],
+ text:"আপনাকেও ধন্যবাদ! 😊",
+ btns:[bWA,bContact]},
+{keys:["যোগাযোগ","contact","email","ইমেইল","whatsapp","হোয়াটসঅ্যাপ","phone","ফোন","নম্বর","number","কল"],
+ text:"রাফির সঙ্গে যোগাযোগ করুন 👇",
+ btns:[bWA,bMail,bContact]},
+{keys:["চাকরি","job","hire","available","কাজের সুযোগ","opportunit","নিয়োগ"],
+ text:"হ্যাঁ, রাফি Computer Operator পদের জন্য available ✅",
+ btns:[bWA,bMail,bCV]},
+{keys:["cv","resume","সিভি","রেজুমে"],
+ text:"রাফির CV তৈরি আছে 👇",
+ btns:[bCV,bCVdl]},
+{keys:["admission","ভর্তি","nbiu","notice","নোটিশ","waiver","ছাড়"],
+ text:"NBIU Spring 2027 ভর্তি চলছে — SSC/HSC ফলে সর্বোচ্চ 100% tuition waiver 🎓",
+ btns:[B("🎓","ভর্তির ফর্ম",NBIU,true),bWA,bContact]},
+{keys:["social","সোশ্যাল","linkedin","behance","youtube","লিংকডইন"],
+ text:"রাফির প্রোফাইলগুলো 👇",
+ btns:[bLI,bBehance,bYT]},
+{keys:["গ্যালারি","gallery","ছবি","photo"],
+ text:"রাফির ছবি দেখুন 👇",
+ btns:[bGallery]},
+{keys:["প্রজেক্ট","project","কাজ দেখা","portfolio website"],
+ text:"প্রধান কাজ: Portfolio Website, Graphic Design ও Colab AI প্রজেক্ট 💼",
+ btns:[bProj,bBehance]},
+{keys:["শিক্ষা","education","gpa","cgpa","university","বিশ্ববিদ্যালয়","diploma","ডিপ্লোমা","ssc","পড়াশোনা","student","ছাত্র"],
+ text:"NBIU-তে CSE পড়ছেন। SSC GPA 4.93, Diploma CGPA 3.32 🎓",
+ btns:[bEdu,bCV]},
+{keys:["স্কিল","skill","দক্ষতা","typing","টাইপিং","photoshop","illustrator","office","excel","word","powerpoint","python","design","ডিজাইন","colab"],
+ text:"Office, Photoshop/Illustrator, IT Support — টাইপিং 30 WPM 🛠️",
+ btns:[bSkills,bProj]},
+{keys:["অভিজ্ঞতা","experience","attachment","bdset","training"],
+ text:"BDSET Hi-Tech Park-এ ৩ মাসের attachment-এ Colab AI নিয়ে কাজ করেছেন ✅",
+ btns:[bAbout,bCV]},
+{keys:["ঠিকানা","location","রাজশাহী","rajshahi","কোথায় থাকে","address"],
+ text:"রাফি রাজশাহী, বাংলাদেশে থাকেন 📍",
+ btns:[bContact,bWA]},
+{keys:["কে","পরিচয়","about","who","নাম","রাফি সম্পর্কে"],
+ text:"রাফি আহম্মেদ উল্লাস — Computer Operator ও NBIU-এর CSE শিক্ষার্থী, রাজশাহী 👤",
+ btns:[bAbout,bWA]}
 ];
-var FALLBACK="দুঃখিত, এই প্রশ্নের উত্তর আমার কাছে নেই। 🙏 আপনি জিজ্ঞেস করতে পারেন: রাফির পরিচয়, স্কিল, শিক্ষা, প্রজেক্ট, CV, যোগাযোগ বা চাকরির availability সম্পর্কে। সরাসরি কথা বলতে WhatsApp করুন: "+WA;
+var FALLBACK={text:"দুঃখিত, এটা জানা নেই 🙏 এগুলো দেখুন 👇",
+ btns:[Q("👤","রাফি কে?","রাফি কে?"),Q("🛠️","স্কিল","তার স্কিল কী কী?"),bCV,bWA]};
 var CHIPS=["রাফি কে?","তার স্কিল কী কী?","শিক্ষাগত যোগ্যতা কী?","প্রজেক্টগুলো দেখাও","CV কোথায় পাবো?","যোগাযোগ করব কীভাবে?","চাকরির জন্য available কিনা?"];
-var GREET="আসসালামু আলাইকুম! 👋 আমি রাফির এআই এজেন্ট। রাফি সম্পর্কে যেকোনো প্রশ্ন করুন, সাথে সাথে উত্তর পাবেন।";
+var GREET=ans("আসসালামু আলাইকুম! 👋 আমি রাফির এআই এজেন্ট। কী জানতে চান?",[bCV,bWA]);
 
 var launcher=document.createElement("button");
 launcher.className="ai-agent-launcher";launcher.setAttribute("aria-label","রাফির এআই এজেন্টের সঙ্গে চ্যাট করুন");
@@ -46,8 +106,8 @@ document.body.appendChild(launcher);document.body.appendChild(panel);
 
 var msgs=panel.querySelector(".ai-agent-msgs"),input=panel.querySelector('input[type=text]'),file=panel.querySelector('input[type=file]');
 var history=[];
-try{history=JSON.parse(sessionStorage.getItem("rafi-ai-chat")||"[]");}catch(e){history=[];}
-function save(){try{sessionStorage.setItem("rafi-ai-chat",JSON.stringify(history.slice(-40)));}catch(e){}}
+try{history=JSON.parse(sessionStorage.getItem("rafi-ai-chat-v2")||"[]");}catch(e){history=[];}
+function save(){try{sessionStorage.setItem("rafi-ai-chat-v2",JSON.stringify(history.slice(-40)));}catch(e){}}
 function bubble(who,html){
   var d=document.createElement("div");d.className="ai-msg "+who;d.innerHTML=html;
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
@@ -70,21 +130,28 @@ function answer(q){
   var s=" "+q.toLowerCase()+" ";
   for(var i=0;i<ANSWERS.length;i++){
     for(var j=0;j<ANSWERS[i].keys.length;j++){
-      if(s.indexOf(ANSWERS[i].keys[j])>-1)return ANSWERS[i].text;
+      if(s.indexOf(ANSWERS[i].keys[j])>-1)return ans(ANSWERS[i].text,ANSWERS[i].btns);
     }
   }
-  return FALLBACK;
+  return ans(FALLBACK.text,FALLBACK.btns);
+}
+function reply(html){
+  var t=bubble("bot",'<span class="ai-typing"><i></i><i></i><i></i></span>');
+  setTimeout(function(){
+    t.innerHTML=html;history.push({who:"bot",html:html});save();
+    msgs.scrollTop=msgs.scrollHeight;
+  },650);
 }
 function ask(q){
   q=(q||"").trim();if(!q)return;
   var safe=q.replace(/&/g,"&amp;").replace(/</g,"&lt;");
   bubble("user",safe);history.push({who:"user",html:safe});save();
-  var t=bubble("bot",'<span class="ai-typing"><i></i><i></i><i></i></span>');
-  setTimeout(function(){
-    var a=answer(q);t.innerHTML=a;history.push({who:"bot",html:a});save();
-    msgs.scrollTop=msgs.scrollHeight;
-  },650);
+  reply(answer(q));
 }
+msgs.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-ask]"):null;
+  if(b)ask(b.getAttribute("data-ask"));
+});
 function open(){panel.classList.add("open");launcher.style.display="none";render();setTimeout(function(){input.focus();},60);}
 function close(){panel.classList.remove("open");launcher.style.display="";}
 launcher.onclick=open;
@@ -98,19 +165,15 @@ file.onchange=function(){
   var f=file.files&&file.files[0];if(!f)return;
   var url=URL.createObjectURL(f);
   bubble("user",'<img src="'+url+'" alt="আপলোড করা ছবি">');
-  var t=bubble("bot",'<span class="ai-typing"><i></i><i></i><i></i></span>');
-  setTimeout(function(){
-    t.innerHTML="ছবিটি পেয়েছি! 📷 তবে আমি ছবি বিশ্লেষণ করতে পারি না। ছবিটি রাফিকে পাঠাতে WhatsApp করুন: "+WA+" — তিনি নিজে দেখে উত্তর দেবেন।";
-    msgs.scrollTop=msgs.scrollHeight;
-  },650);
+  reply(ans("ছবি পেয়েছি 📷 আমি ছবি দেখতে পারি না — রাফিকে পাঠান 👇",[bWA]));
   file.value="";
 };
 panel.querySelector('[data-act=mic]').onclick=function(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){bubble("bot","দুঃখিত, এই ব্রাউজারে ভয়েস ইনপুট সাপোর্ট করে না। 🎤 অনুগ্রহ করে লিখে প্রশ্ন করুন।");return;}
+  if(!SR){reply(ans("এই ব্রাউজারে ভয়েস চলবে না 🎤 লিখে প্রশ্ন করুন।",[bWA]));return;}
   var r=new SR();r.lang="bn-BD";r.interimResults=false;
   r.onresult=function(e){var q=e.results[0][0].transcript;input.value=q;ask(q);input.value="";};
-  r.onerror=function(){bubble("bot","ভয়েস শোনা যায়নি। আবার চেষ্টা করুন বা লিখে প্রশ্ন করুন।");};
+  r.onerror=function(){reply(ans("ভয়েস শোনা যায়নি 🎤 আবার চেষ্টা করুন।",[bWA]));};
   r.start();
 };
 })();
