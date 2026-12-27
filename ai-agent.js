@@ -37,10 +37,10 @@ panel.innerHTML=
 '<button class="ai-agent-iconbtn" data-act="close" aria-label="বন্ধ করুন" title="বন্ধ করুন">✕</button></div>'+
 '<div class="ai-agent-msgs" aria-live="polite"></div>'+
 '<div class="ai-agent-input">'+
-'<button class="ai-agent-iconbtn" data-act="attach" aria-label="ছবি যোগ করুন" style="background:#1b2a63">🖼</button>'+
+'<button class="ai-agent-iconbtn" data-act="attach" aria-label="ছবি যোগ করুন" style="background:#14100a">🖼</button>'+
 '<input type="file" accept="image/*" hidden>'+
 '<input type="text" placeholder="আপনার প্রশ্ন লিখুন..." aria-label="আপনার প্রশ্ন লিখুন">'+
-'<button class="ai-agent-iconbtn" data-act="mic" aria-label="ভয়েসে বলুন" style="background:#1b2a63">🎤</button>'+
+'<button class="ai-agent-iconbtn" data-act="mic" aria-label="ভয়েসে বলুন" style="background:#14100a">🎤</button>'+
 '<button class="ai-agent-iconbtn ai-send" data-act="send" aria-label="পাঠান">➤</button></div>';
 document.body.appendChild(launcher);document.body.appendChild(panel);
 
