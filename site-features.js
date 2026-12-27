@@ -198,4 +198,22 @@
       }, { passive: true });
     }
   }
+
+  /* ---- Organization: mark the current page in every nav ---- */
+  const normalizePath = (value) => {
+    let path = value.replace(/^\/rafi-portfolio(?=\/|$)/, "");
+    if (!path.endsWith("/")) path += "/";
+    return path;
+  };
+  const currentPath = normalizePath(window.location.pathname);
+  document
+    .querySelectorAll(".desktop-nav a, .menu-popover a, .mobile-nav a, .footer-links a")
+    .forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (href.includes("#")) return;
+      if (normalizePath(new URL(href, window.location.origin).pathname) === currentPath) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      }
+    });
 })();
