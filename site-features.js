@@ -88,4 +88,114 @@
       });
     });
   }
+
+  /* ---- Premium interactions: typing, progress, spotlight, counters ---- */
+  const reducedMotion = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    : false;
+
+  // Scroll progress bar + back-to-top button
+  const progress = document.createElement("div");
+  progress.className = "scroll-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+  const toTop = document.createElement("button");
+  toTop.type = "button";
+  toTop.className = "back-to-top";
+  toTop.setAttribute("aria-label", "Back to top");
+  toTop.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  });
+  document.body.appendChild(toTop);
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      progress.style.width = `${ratio * 100}%`;
+      toTop.classList.toggle("is-visible", window.scrollY > 560);
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (!reducedMotion) {
+    // Typing effect for the hero role line
+    const typingEl = document.querySelector("[data-typing]");
+    if (typingEl) {
+      const words = typingEl.dataset.typing.split("|").filter(Boolean);
+      if (words.length > 1) {
+        let wordIndex = 0;
+        let charIndex = words[0].length;
+        let deleting = true;
+        const tick = () => {
+          const word = words[wordIndex];
+          if (deleting) {
+            charIndex -= 1;
+            typingEl.textContent = word.slice(0, charIndex);
+            if (charIndex === 0) {
+              deleting = false;
+              wordIndex = (wordIndex + 1) % words.length;
+              window.setTimeout(tick, 340);
+              return;
+            }
+            window.setTimeout(tick, 42);
+          } else {
+            const next = words[wordIndex];
+            charIndex += 1;
+            typingEl.textContent = next.slice(0, charIndex);
+            if (charIndex === next.length) {
+              deleting = true;
+              window.setTimeout(tick, 2100);
+              return;
+            }
+            window.setTimeout(tick, 78);
+          }
+        };
+        window.setTimeout(tick, 2200);
+      }
+    }
+
+    // Animated counters for hero stats
+    const counters = document.querySelectorAll("[data-count]");
+    if (counters.length && "IntersectionObserver" in window) {
+      const counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          const el = entry.target;
+          const target = parseFloat(el.dataset.count);
+          const decimals = parseInt(el.dataset.decimals || "0", 10);
+          const suffix = el.dataset.suffix || "";
+          const duration = 1400;
+          const start = performance.now();
+          const step = (now) => {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (t < 1) window.requestAnimationFrame(step);
+          };
+          window.requestAnimationFrame(step);
+        });
+      }, { threshold: 0.4 });
+      counters.forEach((el) => counterObserver.observe(el));
+    }
+
+    // Spotlight glow that follows the pointer on glass cards
+    if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+      document.addEventListener("pointermove", (event) => {
+        const card = event.target.closest
+          ? event.target.closest(".category-card, .project-card, .education-card, .info-card")
+          : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+      }, { passive: true });
+    }
+  }
 })();
