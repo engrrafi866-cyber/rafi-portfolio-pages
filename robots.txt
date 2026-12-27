@@ -1,5 +1,11 @@
 User-Agent: *
 Allow: /
 
+User-Agent: Googlebot
+Allow: /
+
+User-Agent: Googlebot-Image
+Allow: /
+
 Host: https://engrrafi866-cyber.github.io
-Sitemap: https://engrrafi866-cyber.github.io/rafi-portfolio/sitemap.xml
+Sitemap: https://engrrafi866-cyber.github.io/rafi-portfolio-pages/sitemap.xml
