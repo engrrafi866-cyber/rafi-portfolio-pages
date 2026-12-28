@@ -64,8 +64,8 @@ var ANSWERS=[
 {keys:["প্রজেক্ট","project","কাজ দেখা","portfolio website"],
  text:"প্রধান কাজ: Portfolio Website, Graphic Design ও Colab AI প্রজেক্ট 💼",
  btns:[bProj,bBehance]},
-{keys:["শিক্ষা","education","gpa","cgpa","university","বিশ্ববিদ্যালয়","diploma","ডিপ্লোমা","ssc","পড়াশোনা","student","ছাত্র"],
- text:"NBIU-তে CSE পড়ছেন। SSC GPA 4.93, Diploma CGPA 3.32 🎓",
+{keys:["শিক্ষা","education","gpa","cgpa","university","বিশ্ববিদ্যালয়","diploma","ডিপ্লোমা","ssc","পড়াশোনা","student","ছাত্র","batch","bsc","department"],
+ text:"BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU) 🎓 SSC GPA 4.93, Diploma CGPA 3.32",
  btns:[bEdu,bCV]},
 {keys:["স্কিল","skill","দক্ষতা","typing","টাইপিং","photoshop","illustrator","office","excel","word","powerpoint","python","design","ডিজাইন","colab"],
  text:"Office, Photoshop/Illustrator, IT Support — টাইপিং 30 WPM 🛠️",
@@ -77,7 +77,7 @@ var ANSWERS=[
  text:"রাফি রাজশাহী, বাংলাদেশে থাকেন 📍",
  btns:[bContact,bWA]},
 {keys:["কে","পরিচয়","about","who","নাম","রাফি সম্পর্কে"],
- text:"রাফি আহম্মেদ উল্লাস — Computer Operator ও NBIU-এর CSE শিক্ষার্থী, রাজশাহী 👤",
+ text:"Rafi Ahammed Ullas — Computer Operator, BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU) 👤",
  btns:[bAbout,bWA]}
 ];
 var FALLBACK={text:"দুঃখিত, এটা জানা নেই 🙏 এগুলো দেখুন 👇",
