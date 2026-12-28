@@ -154,7 +154,19 @@ msgs.addEventListener("click",function(e){
 });
 function open(){panel.classList.add("open");launcher.style.display="none";render();setTimeout(function(){input.focus();},60);}
 function close(){panel.classList.remove("open");launcher.style.display="";}
-launcher.onclick=open;
+/* Draggable launcher: drag anywhere, click opens */
+(function(){
+ var KEY="rafi-ai-pos",dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0;
+ function clamp(x,y){var w=launcher.offsetWidth||64,h=launcher.offsetHeight||64;return{x:Math.max(4,Math.min(x,window.innerWidth-w-4)),y:Math.max(4,Math.min(y,window.innerHeight-h-4))};}
+ function place(x,y){var c=clamp(x,y);launcher.style.left=c.x+"px";launcher.style.top=c.y+"px";launcher.style.right="auto";launcher.style.bottom="auto";return c;}
+ try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)place(saved.x,saved.y);}catch(e){}
+ launcher.addEventListener("pointerdown",function(e){dragging=true;moved=false;sx=e.clientX;sy=e.clientY;var r=launcher.getBoundingClientRect();ox=r.left;oy=r.top;launcher.setPointerCapture(e.pointerId);launcher.style.animation="none";});
+ launcher.addEventListener("pointermove",function(e){if(!dragging)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;if(moved)place(ox+dx,oy+dy);});
+ function end(e){if(!dragging)return;dragging=false;if(moved){var r=launcher.getBoundingClientRect();try{localStorage.setItem(KEY,JSON.stringify({x:r.left,y:r.top}));}catch(err){}setTimeout(function(){moved=false;},50);}}
+ launcher.addEventListener("pointerup",end);launcher.addEventListener("pointercancel",end);
+ window.addEventListener("resize",function(){var r=launcher.getBoundingClientRect();if(launcher.style.left)place(r.left,r.top);});
+ launcher.onclick=function(){if(!moved)open();};
+})();
 panel.querySelector('[data-act=close]').onclick=close;
 panel.querySelector('[data-act=clear]').onclick=function(){history=[];save();render();};
 panel.querySelector('[data-act=send]').onclick=function(){ask(input.value);input.value="";};
