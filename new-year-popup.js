@@ -1,10 +1,6 @@
-/* Happy New Year 2027 popup — shows once per browser session on the homepage.
+/* Happy New Year 2027 popup — shows on every homepage load/refresh on the homepage.
    Dismiss with the X button, backdrop click, Esc key, or the Enter Site button. */
 (function () {
-  var KEY = "ny2027-popup-shown";
-  try {
-    if (sessionStorage.getItem(KEY)) return;
-  } catch (e) { /* storage unavailable: still show once for this page */ }
 
   // Homepage only: "/" on Vercel/InfinityFree, "/rafi-portfolio/" on GitHub Pages.
   var path = window.location.pathname.replace(/\/+$/, "");
@@ -17,7 +13,6 @@
     : "new-year-2027.svg";
 
   function show() {
-    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
 
     var backdrop = document.createElement("div");
     backdrop.className = "ny-popup-backdrop";
