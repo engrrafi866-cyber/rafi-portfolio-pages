@@ -5,7 +5,9 @@ var base=script?script.src.replace(/\/ai-agent\.js.*$/,""):"";
 var avatar=base+"/cv-profile-photo.jpg";
 var WA="https://wa.me/8801708341448",MAIL="mailto:engrrafi866@gmail.com";
 var LI="https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/",BE="https://www.behance.net/rafi66",YT="https://www.youtube.com/@rs-866";
+var NBIU_HOME="https://www.nbiu.edu.bd/";
 var NBIU="https://www.nbiu.edu.bd/prospectivestudents/admission-form.html";
+var NBIU_LINK='<a class="nbiu-link" href="'+NBIU_HOME+'" target="_blank" rel="noopener noreferrer">North Bengal International University (NBIU)</a>';
 function page(p){return base+p;}
 /* Button helpers: every answer is 1-2 short lines + action buttons.
    No raw URLs, emails or phone numbers as plain text. */
@@ -23,7 +25,8 @@ var bWA=B("💬","WhatsApp করুন",WA,true),
     bCV=B("📄","CV দেখুন",page("/cv-resume/")),
     bCVdl=B("⬇️","CV ডাউনলোড",page("/rafi-ahammed-ullas-cv.pdf")),
     bLI=B("in","LinkedIn",LI,true),
-    bYT=B("▶️","YouTube",YT,true);
+    bYT=B("▶️","YouTube",YT,true),
+    bNbiu=B("🎓","NBIU ওয়েবসাইট",NBIU_HOME,true);
 function btns(list){
   if(!list||!list.length)return"";
   return '<span class="ai-actions">'+list.map(function(b){
@@ -37,6 +40,9 @@ function btns(list){
 function ans(text,list){return text+btns(list);}
 
 var ANSWERS=[
+{keys:["কোথায় পড়াশোনা","কোথায় পড়াশোনা","কোথায় পড়ে","কোথায় পড়েন","কোথায় পড়ছ","কোথায় পড়তেছে","পড়াশোনা কোথায়","পড়াশোনা কোথায়","কোন বিশ্ববিদ্যালয়","কোন ইউনিভার্সিটি","কোন ভার্সিটি","kothay porasona","kothai porasona","kothay porashona","kothay pore","kothay poren","porasona kothay","where studying","where does rafi study","where does he study","where study","which university","kon university","kon varsity","university te pore","varsity te pore","ভার্সিটিতে পড়ে","বিশ্ববিদ্যালয়ে পড়ে","nbiu te pore","nbiu-তে পড়ে","nbiu te porasona"],
+ text:"রাফি পড়াশোনা করছেন "+NBIU_LINK+"-তে 🎓<br>BSc in Engineering, Department of CSE, Batch 28",
+ btns:[bNbiu,bEdu,bCV]},
 {keys:["সালাম","আসসালামু","hello","hi ","হ্যালো","হাই"],
  text:"ওয়ালাইকুমুস সালাম! 😊 কী জানতে চান?",
  btns:[Q("👤","রাফি কে?","রাফি কে?"),Q("🛠️","স্কিল","তার স্কিল কী কী?"),bCV,bWA]},
@@ -53,7 +59,7 @@ var ANSWERS=[
  text:"রাফির CV তৈরি আছে 👇",
  btns:[bCV,bCVdl]},
 {keys:["admission","ভর্তি","nbiu","notice","নোটিশ","waiver","ছাড়"],
- text:"NBIU Spring 2027 ভর্তি চলছে — SSC/HSC ফলে সর্বোচ্চ 100% tuition waiver 🎓",
+ text:'<a class="nbiu-link" href="'+NBIU_HOME+'" target="_blank" rel="noopener noreferrer">NBIU</a> Spring 2027 ভর্তি চলছে — SSC/HSC ফলে সর্বোচ্চ 100% tuition waiver 🎓',
  btns:[B("🎓","ভর্তির ফর্ম",NBIU,true),bWA,bContact]},
 {keys:["social","সোশ্যাল","linkedin","behance","youtube","লিংকডইন"],
  text:"রাফির প্রোফাইলগুলো 👇",
@@ -65,8 +71,8 @@ var ANSWERS=[
  text:"প্রধান কাজ: Portfolio Website, Graphic Design ও Colab AI প্রজেক্ট 💼",
  btns:[bProj,bBehance]},
 {keys:["শিক্ষা","education","gpa","cgpa","university","বিশ্ববিদ্যালয়","diploma","ডিপ্লোমা","ssc","পড়াশোনা","student","ছাত্র","batch","bsc","department"],
- text:"BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU) 🎓 SSC GPA 4.93, Diploma CGPA 3.32",
- btns:[bEdu,bCV]},
+ text:"BSc in Engineering, Department of CSE, Batch 28, "+NBIU_LINK+" 🎓<br>SSC GPA 4.93, Diploma CGPA 3.32",
+ btns:[bNbiu,bEdu,bCV]},
 {keys:["স্কিল","skill","দক্ষতা","typing","টাইপিং","photoshop","illustrator","office","excel","word","powerpoint","python","design","ডিজাইন","colab"],
  text:"Office, Photoshop/Illustrator, IT Support — টাইপিং 30 WPM 🛠️",
  btns:[bSkills,bProj]},
@@ -77,12 +83,12 @@ var ANSWERS=[
  text:"রাফি রাজশাহী, বাংলাদেশে থাকেন 📍",
  btns:[bContact,bWA]},
 {keys:["কে","পরিচয়","about","who","নাম","রাফি সম্পর্কে"],
- text:"Rafi Ahammed Ullas — Computer Operator, BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU) 👤",
- btns:[bAbout,bWA]}
+ text:"Rafi Ahammed Ullas — Computer Operator, BSc in Engineering, Department of CSE, Batch 28, "+NBIU_LINK+" 👤",
+ btns:[bAbout,bNbiu,bWA]}
 ];
 var FALLBACK={text:"দুঃখিত, এটা জানা নেই 🙏 এগুলো দেখুন 👇",
  btns:[Q("👤","রাফি কে?","রাফি কে?"),Q("🛠️","স্কিল","তার স্কিল কী কী?"),bCV,bWA]};
-var CHIPS=["রাফি কে?","তার স্কিল কী কী?","শিক্ষাগত যোগ্যতা কী?","প্রজেক্টগুলো দেখাও","CV কোথায় পাবো?","যোগাযোগ করব কীভাবে?","চাকরির জন্য available কিনা?"];
+var CHIPS=["রাফি কে?","কোথায় পড়াশোনা করছে?","তার স্কিল কী কী?","শিক্ষাগত যোগ্যতা কী?","প্রজেক্টগুলো দেখাও","CV কোথায় পাবো?","যোগাযোগ করব কীভাবে?","চাকরির জন্য available কিনা?"];
 var GREET=ans("আসসালামু আলাইকুম! 👋 আমি রাফির এআই এজেন্ট। কী জানতে চান?",[bCV,bWA]);
 
 var launcher=document.createElement("button");
