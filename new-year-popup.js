@@ -48,6 +48,9 @@
     }
     closeBtn.addEventListener("click", close);
     enterBtn.addEventListener("click", close);
+    // Mouse wheel / touch scroll dismisses the popup so scrolling never feels trapped.
+    backdrop.addEventListener("wheel", close, { passive: true });
+    backdrop.addEventListener("touchmove", close, { passive: true });
     backdrop.addEventListener("click", function (ev) {
       if (ev.target === backdrop) close();
     });
