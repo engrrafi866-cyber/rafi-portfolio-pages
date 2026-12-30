@@ -36,43 +36,88 @@
     references: "References (on CV): Abdur Rashid, Ex-Chief Instructor, Rajshahi Polytechnic Institute; Fazlul Huq, Instructor, Rajshahi Polytechnic Institute. Details: /cv-resume/",
     navigation: "Site pages: Home / · About /about/ · Education /about/#education · Skills /skills/ · Projects /projects/ · Gallery /gallery/ · CV /cv-resume/ · Contact /contact/",
     thanks: "You're welcome! আর কিছু জানতে চাইলে জিজ্ঞেস করুন, অথবা WhatsApp করুন: https://wa.me/8801708341448",
+    experience: "Experience / training: three-month Industrial Attachment at BDSET, Hi-Tech Park, Rajshahi (2026) — AI coding in Google Colab, achieved good results. Also Computer Operator work skills: documentation, office operations, IT support. Details: /projects/ and /cv-resume/",
+    salary: "Salary / payment is best discussed directly with Rafi depending on the work. WhatsApp: https://wa.me/8801708341448 · Email: engrrafi866@gmail.com",
+    availability: "Rafi is open to Computer Operator / IT Support opportunities and freelance or creative work. Message him on WhatsApp: https://wa.me/8801708341448",
+    age: "Rafi's age is not listed on this site. You can see his education timeline on the CV: /cv-resume/ — or ask him on WhatsApp: https://wa.me/8801708341448",
+    services: "Services / work he can help with: Computer Operation, MS Word · Excel · PowerPoint documents, Bangla & English typing (30 WPM), Graphic Design (Photoshop & Illustrator), IT Support, and portfolio/website work. Skills: /skills/ · Contact: /contact/",
+    languages: "Languages: Bangla and English — typing speed 30 WPM in both. Details: /skills/",
+    madeby: "This portfolio website belongs to Rafi Ahammed Ullas and presents his education, skills, projects and CV. Pages: Home, About, Education, Skills, Projects, Gallery, CV, Contact.",
+    bye: "Goodbye! ধন্যবাদ। আর কিছু জানতে চাইলে আবার জিজ্ঞেস করুন, অথবা WhatsApp করুন: https://wa.me/8801708341448",
+    suggest: "You can also ask about: skills, education, projects, CV, contact, location, or hiring.",
     fallback: "Sorry, I don't have that answer. Try asking about: name, job, education, skills, typing, projects, Behance, CV, contact, phone, email, location/map, socials, gallery, certificate, or hiring. Or message Rafi on WhatsApp: https://wa.me/8801708341448"
   };
 
+  var INTENTS = [
+    ["thanks", /thank|dhonnobad|ধন্যবাদ|shukriya|great|nice|valo|ভালো/],
+    ["bye", /bye|goodbye|allah hafez|বিদায়|আসি/],
+    ["age", /\bage\b|boyosh|বয়স|born|date of birth|জন্ম/],
+    ["salary", /salary|beton|বেতন|payment|pay|charge|cost|price|rate|টাকা|খরচ|দাম/],
+    ["hire", /hire|freelance|kaj dibo|job dibo|niog|নিয়োগ|কাজ দিব|হায়ার|collaborat|work with|কাজ কর/],
+    ["availability", /available|availability|free ache|সময়|যোগ দিতে|join|start korte|শুরু/],
+    ["certificate", /certificate|volunteer|apex|olympiad|সার্টিফিকেট|ভলান্টিয়ার|club/],
+    ["references", /reference|referee|abdur|fazlul|রেফারেন্স/],
+    ["experience", /experience|attachment|training|bdset|hi-tech|intern|অভিজ্ঞতা|ট্রেনিং|প্রশিক্ষণ/],
+    ["behance", /behance|বিহ্যান্স/],
+    ["github", /github|গিটহাব/],
+    ["linkedin", /linkedin|লিংকডইন/],
+    ["youtube", /youtube|ইউটিউব|channel|চ্যানেল/],
+    ["socials", /social|facebook|profile|সোশ্যাল|প্রোফাইল|online|link gulo|লিংক/],
+    ["colab", /colab|ai coding|কোল্যাব/],
+    ["typing", /typing|wpm|টাইপিং|টাইপ|speed|গতি/],
+    ["design", /photoshop|illustrator|graphic|design|ডিজাইন|গ্রাফিক|poster|logo|banner/],
+    ["programming", /python|programming|\bc language\b|code|coding|প্রোগ্রামিং|কোডিং|developer|web dev|html|website ban|ওয়েবসাইট বান/],
+    ["office", /office|word|excel|powerpoint|ms office|অফিস|document|spreadsheet|presentation/],
+    ["services", /service|সার্ভিস|সেবা|ki ki kaj|what can|কি কি কাজ|help korte|সাহায্য/],
+    ["languages", /language|ভাষা|bangla|english|বাংলা|ইংরেজি/],
+    ["skills", /skill|dokkhota|ki ki pare|দক্ষতা|স্কিল|কি কি পারে|ability|expert|পারে/],
+    ["diploma", /diploma|polytechnic|ডিপ্লোমা|পলিটেকনিক/],
+    ["ssc", /ssc|s\.s\.c|school|এসএসসি|স্কুল|jotraghab/],
+    ["university", /university|nbiu|bsc|cse|batch|বিশ্ববিদ্যালয়|ব্যাচ|north bengal/],
+    ["education", /education|study|porashona|cgpa|gpa|result|শিক্ষা|পড়াশোনা|রেজাল্ট|qualification|degree|যোগ্যতা/],
+    ["projects", /project|portfolio|প্রজেক্ট|কাজের নমুনা|sample/],
+    ["madeby", /who made|ke baniyeche|website|site|ওয়েবসাইট|সাইট|কার সাইট/],
+    ["cv", /cv|resume|download|print|সিভি|রেজুমে|ডাউনলোড|প্রিন্ট|biodata/],
+    ["phone", /whatsapp|phone|call|number|mobile|ফোন|নম্বর|কল|হোয়াটসঅ্যাপ/],
+    ["email", /email|mail|gmail|ইমেইল|মেইল/],
+    ["contact", /contact|jogajog|যোগাযোগ|reach|message|মেসেজ/],
+    ["gallery", /gallery|photo|picture|chobi|ছবি|গ্যালারি|image/],
+    ["location", /location|map|address|where|thikana|kothay|rajshahi|sun child|ঠিকানা|কোথায়|ম্যাপ|রাজশাহী|থাকে|বাসা|from/],
+    ["navigation", /page|menu|navigate|kivabe|কীভাবে|পেজ|কোথায় পাব/],
+    ["job", /job|work|operator|chakri|pesha|চাকরি|পেশা|কাজ করে|occupation|profession/],
+    ["name", /nam ki|name|ke tumi|who|porichoy|নাম|কে|পরিচয়|rafi ke|রাফি কে/],
+    ["about", /about|সম্পর্কে|details|বিস্তারিত|tell me/],
+    ["greeting", /^(hi|hello|hey|salam|assalamu|হাই|হ্যালো|সালাম)\b/]
+  ];
   function answer(q) {
-    q = (q || "").toLowerCase();
-    if (/thank|dhonnobad|ধন্যবাদ|shukriya/.test(q)) return INFO.thanks;
-    if (/hire|freelance|kaj dibo|job dibo|niog|নিয়োগ|কাজ দিব|হায়ার/.test(q)) return INFO.hire;
-    if (/certificate|volunteer|apex|olympiad|সার্টিফিকেট|ভলান্টিয়ার/.test(q)) return INFO.certificate;
-    if (/reference|referee|abdur|fazlul|রেফারেন্স/.test(q)) return INFO.references;
-    if (/behance|বিহ্যান্স/.test(q)) return INFO.behance;
-    if (/github|গিটহাব/.test(q)) return INFO.github;
-    if (/linkedin|লিংকডইন/.test(q)) return INFO.linkedin;
-    if (/youtube|ইউটিউব/.test(q)) return INFO.youtube;
-    if (/social|facebook|profile|সোশ্যাল|প্রোফাইল/.test(q)) return INFO.socials;
-    if (/colab|bdset|ai coding|কোল্যাব/.test(q)) return INFO.colab;
-    if (/typing|wpm|টাইপিং|টাইপ/.test(q)) return INFO.typing;
-    if (/photoshop|illustrator|graphic|design|ডিজাইন|গ্রাফিক/.test(q)) return INFO.design;
-    if (/python|programming|c language|code|coding|প্রোগ্রামিং|কোডিং/.test(q)) return INFO.programming;
-    if (/office|word|excel|powerpoint|ms office|অফিস/.test(q)) return INFO.office;
-    if (/skill|dokkhota|parar|ki ki pare|দক্ষতা|স্কিল|কি কি পারে/.test(q)) return INFO.skills;
-    if (/diploma|polytechnic|ডিপ্লোমা|পলিটেকনিক/.test(q)) return INFO.diploma;
-    if (/ssc|s\.s\.c|school|এসএসসি|স্কুল/.test(q)) return INFO.ssc;
-    if (/university|nbiu|bsc|cse|batch|বিশ্ববিদ্যালয়|ব্যাচ/.test(q)) return INFO.university;
-    if (/education|study|porashona|cgpa|gpa|result|শিক্ষা|পড়াশোনা|রেজাল্ট/.test(q)) return INFO.education;
-    if (/project|portfolio|website|site|প্রজেক্ট|ওয়েবসাইট|সাইট/.test(q)) return INFO.projects;
-    if (/cv|resume|download|সিভি|রেজুমে|ডাউনলোড/.test(q)) return INFO.cv;
-    if (/whatsapp|phone|call|number|mobile|jogajog|ফোন|নম্বর|যোগাযোগ|কল/.test(q)) return INFO.phone;
-    if (/email|mail|gmail|ইমেইল|মেইল/.test(q)) return INFO.email;
-    if (/contact|যোগাযোগ/.test(q)) return INFO.contact;
-    if (/gallery|photo|picture|chobi|ছবি|গ্যালারি/.test(q)) return INFO.gallery;
-    if (/location|map|address|where|thikana|kothay|rajshahi|sun child|ঠিকানা|কোথায়|ম্যাপ|রাজশাহী|থাকে/.test(q)) return INFO.location;
-    if (/page|menu|navigate|kivabe|কীভাবে|পেজ/.test(q)) return INFO.navigation;
-    if (/job|work|operator|chakri|pesha|চাকরি|পেশা|কাজ করে/.test(q)) return INFO.job;
-    if (/nam ki|name|ke tumi|who|porichoy|নাম|কে|পরিচয়/.test(q)) return INFO.name;
-    if (/about|সম্পর্কে/.test(q)) return INFO.about;
-    if (/hi|hello|hey|assalamu|salam|হাই|হ্যালো|সালাম/.test(q)) return INFO.greeting;
-    return INFO.fallback;
+    q = (q || "").toLowerCase().trim();
+    if (!q) return INFO.greeting;
+    /* Strict site-only rule: refuse anything outside Rafi / this site */
+    var siteMention = /rafi|রাফি|portfolio|website|site|সাইট|ওয়েবসাইট|\bhis\b|তার|তিনি|\bhe\b/.test(q);
+    var offTopic = /weather|আবহাওয়া|news|খবর|joke|কৌতুক|recipe|রান্না|president|প্রধানমন্ত্রী|prime minister|football|cricket|খেলা|movie|সিনেমা|song|গান|translate|অনুবাদ|essay|রচনা|math|গণিত|calculate|হিসাব কর|code likhe|code লিখ|write (a |the )?(code|program|essay|poem|story)|কবিতা|গল্প লিখ|capital of|রাজধানী|who is (the )?(president|king)|general knowledge|সাধারণ জ্ঞান|horoscope|রাশিফল|lottery|betting|বাজি/.test(q);
+    if (offTopic && !siteMention) {
+      return "দুঃখিত, আমি শুধু Rafi ও এই ওয়েবসাইট সম্পর্কে কথা বলি। / Sorry, I only talk about Rafi and this website. Ask me: skills, education, projects, CV, contact, location, or hiring — or tap a question above.";
+    }
+    var scored = [];
+    INTENTS.forEach(function (it, idx) {
+      var m = q.match(new RegExp(it[1].source, "g"));
+      if (m) scored.push({ key: it[0], score: m.length * 10 - idx * 0.01 });
+    });
+    if (!scored.length) {
+      /* Site-related words but no exact intent -> helpful closest topics */
+      if (/rafi|রাফি|site|website|সাইট|ওয়েবসাইট|he|\bhis\b|তার|তিনি/.test(q)) {
+        return "I can answer anything about Rafi and this site — try: skills, education, projects, experience, CV, contact, location, socials, or hiring. " + INFO.suggest + " WhatsApp: https://wa.me/8801708341448";
+      }
+      return "আমি শুধু Rafi ও এই ওয়েবসাইট সম্পর্কে উত্তর দিতে পারি বস। / I answer questions about Rafi and this site: skills, education, projects, CV, contact, location, hiring. WhatsApp: https://wa.me/8801708341448";
+    }
+    scored.sort(function (a, b) { return b.score - a.score; });
+    var seen = {}, parts = [];
+    scored.slice(0, 3).forEach(function (s2) {
+      if (!seen[s2.key] && INFO[s2.key]) { seen[s2.key] = true; parts.push(INFO[s2.key]); }
+    });
+    var out = parts.join("\n\n");
+    if (parts.length === 1 && ["thanks","bye","greeting"].indexOf(scored[0].key) === -1) out += "\n\n" + INFO.suggest;
+    return out;
   }
 
   function linkify(text) {
@@ -98,7 +143,7 @@
       '<button type="button" class="ai-agent-close" aria-label="Close AI Agent chat">×</button></header>' +
       '<div class="ai-agent-messages" aria-live="polite"></div>' +
       '<div class="ai-agent-chips">' +
-        ["Who is Rafi?", "Job", "Education", "Skills", "Typing speed", "Projects", "Behance", "CV", "Contact", "Phone", "Email", "Location / Map", "Socials", "Gallery", "Certificate", "Hire Rafi"].map(function (t) {
+        ["Who is Rafi? / রাফি কে?", "Skills / দক্ষতা", "Education / শিক্ষা", "Projects / প্রজেক্ট", "Experience / অভিজ্ঞতা", "Hire / Contact", "CV Download", "Where is he from? / ঠিকানা", "Typing speed", "Design work / Behance", "Certificate", "References", "Phone / WhatsApp", "Email", "Socials", "Gallery / ছবি"].map(function (t) {
           return '<button type="button" class="ai-agent-chip" data-q="' + t + '">' + t + "</button>";
         }).join("") +
       "</div>" +
@@ -131,16 +176,38 @@
     msgs.scrollTop = msgs.scrollHeight;
     setTimeout(function () { typing.remove(); addMsg(answer(q), "bot"); }, 650);
   }
+  function isOpen() { return !panel.hidden && panel.style.display !== "none"; }
   function toggle(open) {
-    var willOpen = typeof open === "boolean" ? open : panel.hidden;
+    var willOpen = typeof open === "boolean" ? open : !isOpen();
     panel.hidden = !willOpen;
+    panel.classList.toggle("ai-agent-hidden", !willOpen);
+    panel.classList.toggle("open", willOpen);
+    /* Inline !important display so no stylesheet/cached CSS can keep it visible */
+    panel.style.setProperty("display", willOpen ? "flex" : "none", "important");
+    if (!willOpen) panel.style.setProperty("visibility", "hidden", "important");
+    else panel.style.removeProperty("visibility");
     btn.setAttribute("aria-expanded", String(willOpen));
+    btn.setAttribute("aria-label", willOpen ? "Close AI Agent chat" : "Open AI Agent chat");
     root.classList.toggle("ai-agent-open", willOpen);
+    if (!willOpen && listening && recognition) { try { recognition.stop(); } catch (err) {} }
     if (willOpen && !greeted) { greeted = true; addMsg(INFO.greeting, "bot"); }
     if (willOpen) setTimeout(function () { input.focus(); }, 60);
   }
-  btn.addEventListener("click", function () { toggle(); });
-  root.querySelector(".ai-agent-close").addEventListener("click", function () { toggle(false); });
+  /* Start firmly closed */
+  toggle(false);
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    toggle();
+  });
+  var closeBtn = root.querySelector(".ai-agent-close");
+  function closePanel(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    toggle(false);
+  }
+  closeBtn.addEventListener("click", closePanel);
+  closeBtn.addEventListener("touchend", closePanel, { passive: false });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
   root.querySelectorAll(".ai-agent-chip").forEach(function (c) {
     c.addEventListener("click", function () { ask(c.dataset.q); });
   });
@@ -150,8 +217,13 @@
     input.value = "";
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.hidden) toggle(false);
-  });
+    if ((e.key === "Escape" || e.key === "Esc") && isOpen()) {
+      e.preventDefault();
+      e.stopPropagation();
+      toggle(false);
+      btn.focus();
+    }
+  }, true);
 
   /* Microphone: Web Speech API, Bangla first */
   var micBtn = root.querySelector(".ai-agent-mic");
