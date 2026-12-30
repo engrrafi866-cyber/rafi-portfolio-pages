@@ -122,7 +122,7 @@
 
   function linkify(text) {
     return text
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
       .replace(/(https:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
       .replace(/(^|[\s:])(\/[a-z][a-z0-9\-\/#]*)/g, '$1<a href="$2">$2</a>');
   }
@@ -135,19 +135,23 @@
   root.innerHTML =
     '<button type="button" class="ai-agent-button" aria-label="Open AI Agent chat" aria-expanded="false">' +
       '<img class="ai-agent-photo" src="' + photo + '" alt="" aria-hidden="true">' +
-      '<span class="ai-agent-robot-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>' +
+      '<span class="ai-agent-chat-bubble" aria-hidden="true"><i></i><i></i><i></i></span>' +
       '<span class="ai-agent-dot" aria-hidden="true"></span></button>' +
     '<section class="ai-agent-panel" role="dialog" aria-label="AI Agent chat" hidden>' +
       '<header class="ai-agent-head"><span class="ai-agent-head-icon" aria-hidden="true"><img class="ai-agent-head-photo" src="' + photo + '" alt=""></span>' +
-      '<span class="ai-agent-head-text"><strong>AI Agent</strong><small>Ask about Rafi</small></span>' +
+      '<span class="ai-agent-head-text"><strong>রাফির এজেন্ট</strong><small><span class="ai-agent-online-dot" aria-hidden="true"></span>এখন অনলাইনে আছে</small></span>' +
+      '<button type="button" class="ai-agent-delete" aria-label="Delete chat / চ্যাট মুছুন" title="Delete chat / চ্যাট মুছুন"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7M10 11v6M14 11v6"/></svg></button>' +
       '<button type="button" class="ai-agent-close" aria-label="Close AI Agent chat">×</button></header>' +
+      '<div class="ai-agent-confirm" hidden><span>সব কথা মুছে যাবে? / Delete all chat?</span>' +
+      '<button type="button" class="ai-agent-confirm-yes">হ্যাঁ, মুছুন</button>' +
+      '<button type="button" class="ai-agent-confirm-no">না</button></div>' +
       '<div class="ai-agent-messages" aria-live="polite"></div>' +
       '<div class="ai-agent-chips">' +
         ["Who is Rafi? / রাফি কে?", "Skills / দক্ষতা", "Education / শিক্ষা", "Projects / প্রজেক্ট", "Experience / অভিজ্ঞতা", "Hire / Contact", "CV Download", "Where is he from? / ঠিকানা", "Typing speed", "Design work / Behance", "Certificate", "References", "Phone / WhatsApp", "Email", "Socials", "Gallery / ছবি"].map(function (t) {
           return '<button type="button" class="ai-agent-chip" data-q="' + t + '">' + t + "</button>";
         }).join("") +
       "</div>" +
-      '<form class="ai-agent-form"><input type="text" class="ai-agent-input" placeholder="Type or speak your question…" aria-label="Type your question" autocomplete="off">' +
+      '<form class="ai-agent-form"><input type="text" class="ai-agent-input" placeholder="আপনার প্রশ্ন লিখুন..." aria-label="Type your question" autocomplete="off">' +
       '<button type="button" class="ai-agent-mic" aria-label="Speak your question (microphone)" title="Speak / বলুন"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' +
       '<button type="submit" class="ai-agent-send" aria-label="Send"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></button></form>' +
     "</section>";
@@ -159,13 +163,47 @@
   var input = root.querySelector(".ai-agent-input");
   var greeted = false;
 
-  function addMsg(text, who) {
+  /* Persistent chat history (localStorage), like modern agents */
+  var STORE_KEY = "rafi-ai-agent-chat-v1";
+  var MAX_MSGS = 100;
+  var history = [];
+  function loadHistory() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return [];
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (m) {
+        return m && (m.who === "user" || m.who === "bot") && typeof m.text === "string";
+      }).slice(-MAX_MSGS);
+    } catch (err) { return []; }
+  }
+  function saveHistory() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(history.slice(-MAX_MSGS))); }
+    catch (err) { /* storage full/blocked: chat still works for this visit */ }
+  }
+  function renderMsg(text, who, ts) {
     var d = document.createElement("div");
     d.className = "ai-agent-msg ai-agent-msg-" + who;
+    if (ts) d.title = new Date(ts).toLocaleString();
     d.innerHTML = linkify(text);
     msgs.appendChild(d);
     msgs.scrollTop = msgs.scrollHeight;
   }
+  function addMsg(text, who) {
+    var ts = Date.now();
+    renderMsg(text, who, ts);
+    history.push({ who: who, text: text, ts: ts });
+    if (history.length > MAX_MSGS) {
+      history = history.slice(-MAX_MSGS);
+      while (msgs.children.length > MAX_MSGS) msgs.removeChild(msgs.firstChild);
+    }
+    saveHistory();
+  }
+  /* Restore previous conversation on load / page change */
+  history = loadHistory();
+  history.forEach(function (m) { renderMsg(m.text, m.who, m.ts); });
+  greeted = history.length > 0;
   function ask(q) {
     if (!q.trim()) return;
     addMsg(q, "user");
@@ -191,6 +229,7 @@
     root.classList.toggle("ai-agent-open", willOpen);
     if (!willOpen && listening && recognition) { try { recognition.stop(); } catch (err) {} }
     if (willOpen && !greeted) { greeted = true; addMsg(INFO.greeting, "bot"); }
+    if (willOpen) msgs.scrollTop = msgs.scrollHeight;
     if (willOpen) setTimeout(function () { input.focus(); }, 60);
   }
   /* Start firmly closed */
@@ -208,6 +247,23 @@
   closeBtn.addEventListener("click", closePanel);
   closeBtn.addEventListener("touchend", closePanel, { passive: false });
   panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  var confirmBar = root.querySelector(".ai-agent-confirm");
+  root.querySelector(".ai-agent-delete").addEventListener("click", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    confirmBar.hidden = !confirmBar.hidden;
+  });
+  root.querySelector(".ai-agent-confirm-no").addEventListener("click", function () {
+    confirmBar.hidden = true;
+  });
+  root.querySelector(".ai-agent-confirm-yes").addEventListener("click", function () {
+    history = [];
+    try { window.localStorage.removeItem(STORE_KEY); } catch (err) {}
+    msgs.innerHTML = "";
+    confirmBar.hidden = true;
+    greeted = true;
+    addMsg(INFO.greeting, "bot");
+    input.focus();
+  });
   root.querySelectorAll(".ai-agent-chip").forEach(function (c) {
     c.addEventListener("click", function () { ask(c.dataset.q); });
   });
@@ -267,7 +323,7 @@
     };
     recognition.onerror = function (e) {
       micStop();
-      input.placeholder = "Type or speak your question…";
+      input.placeholder = "আপনার প্রশ্ন লিখুন...";
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         addMsg("মাইক্রোফোনের অনুমতি পাইনি বস। ব্রাউজারের ঠিকানার পাশের তালা/সেটিংস থেকে Microphone Allow করে আবার চেষ্টা করুন।", "bot");
       } else if (e.error === "no-speech") {
@@ -280,7 +336,7 @@
     };
     recognition.onend = function () {
       micStop();
-      input.placeholder = "Type or speak your question…";
+      input.placeholder = "আপনার প্রশ্ন লিখুন...";
       var q = input.value.trim();
       if (q) { ask(q); input.value = ""; }
     };
