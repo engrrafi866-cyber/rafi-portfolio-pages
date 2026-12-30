@@ -4,29 +4,74 @@
   window.__rafiAiAgent = true;
 
   var INFO = {
-    greeting: "Hi! I'm Rafi's AI agent. Ask me about his skills, education, projects, CV, contact or location — or tap a topic below. বাংলায়ও জিজ্ঞেস করতে পারেন।",
-    skills: "Rafi's skills: Computer Operation, MS Word · Excel · PowerPoint, Bangla & English typing (30 WPM), Adobe Photoshop & Illustrator, IT Support, Python & C (Beginner), and AI-assisted workflows. Details: /skills/",
-    education: "Education: BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU), Rajshahi (2024–present). Diploma in Computer Technology, Rajshahi Polytechnic Institute, CGPA 3.32/4.00. S.S.C. Vocational, GPA 4.93/5.00. Details: /about/#education",
-    projects: "Projects: Graphic Design (Behance), AI Coding in Google Colab (three-month attachment at BDSET, Hi-Tech Park, Rajshahi), and this Portfolio website. Details: /projects/",
-    contact: "Contact Rafi: WhatsApp / phone 01708341448, email engrrafi866@gmail.com, Rajshahi, Bangladesh. WhatsApp: https://wa.me/8801708341448 · More: /contact/",
-    cv: "You can view and download Rafi's full CV here: /cv-resume/",
-    about: "Rafi Ahammed Ullas is a Computer Operator studying BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU), Rajshahi, Bangladesh. He is open to Computer Operator opportunities. More: /about/",
-    gallery: "See Rafi's photos and moments in the gallery: /gallery/",
-    location: "Rafi is in Rajshahi, Bangladesh. Location map (Sun Child Care Academy) is in the footer of this site — open it here: https://www.google.com/maps/place/Sun+Child+Care+Academy/@24.1704424,88.8596126,17z/data=!3m1!4b1!4m6!3m5!1s0x39fc0159cab356cb:0xfa662a7f1462fde6!8m2!3d24.1704375!4d88.8621875!16s%2Fg%2F11pdby7433",
-    fallback: "I can help with Rafi's skills, education, projects, CV, gallery and contact. Try one of the topics below, or message him on WhatsApp: https://wa.me/8801708341448"
+    greeting: "Hi! I'm Rafi's AI agent. Ask me anything about Rafi or this website — skills, education, projects, CV, contact, location, socials. বাংলায় বা Roman Bangla-তেও জিজ্ঞেস করতে পারেন।",
+    name: "His name is Rafi Ahammed Ullas (রাফি আহমেদ উল্লাস), from Rajshahi, Bangladesh. More: /about/",
+    about: "Rafi Ahammed Ullas is a Computer Operator studying BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU), Rajshahi. Detail-oriented, with a Diploma in Computer Technology. Open to Computer Operator opportunities. More: /about/",
+    job: "Rafi is a Computer Operator and is open to Computer Operator / IT Support opportunities. Contact: WhatsApp 01708341448 · /contact/",
+    hire: "Yes — Rafi is open to Computer Operator opportunities and freelance/creative work. Message him on WhatsApp: https://wa.me/8801708341448 or email engrrafi866@gmail.com",
+    education: "Education: BSc in Engineering, CSE, Batch 28, North Bengal International University (NBIU), Rajshahi (2024–present). Diploma in Computer Technology, Rajshahi Polytechnic Institute (2018–2023), CGPA 3.32/4.00. S.S.C. Vocational (Computer & IT), Jotraghab Bilateral High School, GPA 4.93/5.00. Details: /about/#education",
+    university: "He studies BSc in Engineering, Department of CSE, Batch 28 at North Bengal International University (NBIU), Rajshahi. University: https://www.nbiu.edu.bd/",
+    diploma: "Diploma in Computer Technology from Rajshahi Polytechnic Institute (2018–2023), CGPA 3.32 out of 4.00.",
+    ssc: "S.S.C. Vocational in Computer & Information Technology, Jotraghab Bilateral High School, Rajshahi (2016–2018), GPA 4.93 out of 5.00.",
+    skills: "Skills: Computer Operation, MS Word · Excel · PowerPoint, Bangla & English typing (30 WPM), Adobe Photoshop & Illustrator, IT Support, Python & C (Beginner), AI coding in Google Colab, AI-assisted workflows. Details: /skills/",
+    office: "Microsoft Office: MS Word, MS Excel and MS PowerPoint for documents, spreadsheets and presentations. Details: /skills/",
+    typing: "Typing speed: Bangla 30 WPM and English 30 WPM. Details: /skills/",
+    design: "Graphic design with Adobe Photoshop & Illustrator — see his work on Behance: https://www.behance.net/rafi66",
+    programming: "Programming: Python (Beginner), C Language (Beginner), and AI coding in Google Colab. Details: /skills/",
+    projects: "Projects: 1) Graphic Design — Behance. 2) AI Coding in Google Colab — three-month attachment at BDSET, Hi-Tech Park, Rajshahi. 3) This Portfolio website. Details: /projects/",
+    behance: "Graphic Design work is on Behance: https://www.behance.net/rafi66",
+    colab: "AI Coding in Google Colab project, done during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi (2026). GitHub: https://github.com/engrrafi866-cyber/Project",
+    website: "This portfolio website was built by Rafi to present his education, skills, projects and CV. Pages: Home, About, Education, Skills, Projects, Gallery, CV / Resume, Contact.",
+    cv: "View or download Rafi's CV here: /cv-resume/ — white page, print-ready, with Download CV PDF button.",
+    contact: "Contact: WhatsApp / phone 01708341448, email engrrafi866@gmail.com, Rajshahi, Bangladesh. WhatsApp: https://wa.me/8801708341448 · Page: /contact/",
+    phone: "Phone / WhatsApp number: 01708341448 (call or WhatsApp). https://wa.me/8801708341448",
+    email: "Email: engrrafi866@gmail.com",
+    location: "Rafi is in Rajshahi, Bangladesh. Map (Sun Child Care Academy) is in the site footer — open: https://www.google.com/maps/place/Sun+Child+Care+Academy/@24.1704424,88.8596126,17z/data=!3m1!4b1!4m6!3m5!1s0x39fc0159cab356cb:0xfa662a7f1462fde6!8m2!3d24.1704375!4d88.8621875!16s%2Fg%2F11pdby7433",
+    socials: "Social profiles: LinkedIn https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/ · Behance https://www.behance.net/rafi66 · GitHub https://github.com/engrrafi866-cyber · YouTube https://www.youtube.com/@rs-866 · WhatsApp https://wa.me/8801708341448",
+    github: "GitHub: https://github.com/engrrafi866-cyber",
+    linkedin: "LinkedIn: https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/",
+    youtube: "YouTube: https://www.youtube.com/@rs-866",
+    gallery: "Photos and moments are in the gallery: /gallery/",
+    certificate: "Volunteer at the 20th Apex Astro-Olympiad 2025 (Bangladesh Astronomical Association) — Certificate of Excellence in Volunteering is linked on his CV: /cv-resume/",
+    references: "References (on CV): Abdur Rashid, Ex-Chief Instructor, Rajshahi Polytechnic Institute; Fazlul Huq, Instructor, Rajshahi Polytechnic Institute. Details: /cv-resume/",
+    navigation: "Site pages: Home / · About /about/ · Education /about/#education · Skills /skills/ · Projects /projects/ · Gallery /gallery/ · CV /cv-resume/ · Contact /contact/",
+    thanks: "You're welcome! আর কিছু জানতে চাইলে জিজ্ঞেস করুন, অথবা WhatsApp করুন: https://wa.me/8801708341448",
+    fallback: "Sorry, I don't have that answer. Try asking about: name, job, education, skills, typing, projects, Behance, CV, contact, phone, email, location/map, socials, gallery, certificate, or hiring. Or message Rafi on WhatsApp: https://wa.me/8801708341448"
   };
 
   function answer(q) {
     q = (q || "").toLowerCase();
-    if (/skill|office|typing|photoshop|illustrator|python|computer operation|it support|দক্ষতা|স্কিল/.test(q)) return INFO.skills;
-    if (/education|study|bsc|cse|diploma|ssc|cgpa|gpa|university|nbiu|batch|শিক্ষা|পড়া/.test(q)) return INFO.education;
-    if (/project|behance|colab|graphic|portfolio|প্রজেক্ট|কাজ/.test(q)) return INFO.projects;
-    if (/contact|whatsapp|phone|email|call|number|যোগাযোগ|ফোন|নম্বর/.test(q)) return INFO.contact;
-    if (/cv|resume|রেজুমে|সিভি/.test(q)) return INFO.cv;
-    if (/gallery|photo|picture|ছবি|গ্যালারি/.test(q)) return INFO.gallery;
-    if (/location|map|address|where|rajshahi|sun child|ঠিকানা|কোথায়|ম্যাপ|রাজশাহী/.test(q)) return INFO.location;
-    if (/about|who|rafi|name|job|work|opportunit|কে|নাম|চাকরি/.test(q)) return INFO.about;
-    if (/hi|hello|hey|assalamu|হাই|হ্যালো/.test(q)) return INFO.greeting;
+    if (/thank|dhonnobad|ধন্যবাদ|shukriya/.test(q)) return INFO.thanks;
+    if (/hire|freelance|kaj dibo|job dibo|niog|নিয়োগ|কাজ দিব|হায়ার/.test(q)) return INFO.hire;
+    if (/certificate|volunteer|apex|olympiad|সার্টিফিকেট|ভলান্টিয়ার/.test(q)) return INFO.certificate;
+    if (/reference|referee|abdur|fazlul|রেফারেন্স/.test(q)) return INFO.references;
+    if (/behance|বিহ্যান্স/.test(q)) return INFO.behance;
+    if (/github|গিটহাব/.test(q)) return INFO.github;
+    if (/linkedin|লিংকডইন/.test(q)) return INFO.linkedin;
+    if (/youtube|ইউটিউব/.test(q)) return INFO.youtube;
+    if (/social|facebook|profile|সোশ্যাল|প্রোফাইল/.test(q)) return INFO.socials;
+    if (/colab|bdset|ai coding|কোল্যাব/.test(q)) return INFO.colab;
+    if (/typing|wpm|টাইপিং|টাইপ/.test(q)) return INFO.typing;
+    if (/photoshop|illustrator|graphic|design|ডিজাইন|গ্রাফিক/.test(q)) return INFO.design;
+    if (/python|programming|c language|code|coding|প্রোগ্রামিং|কোডিং/.test(q)) return INFO.programming;
+    if (/office|word|excel|powerpoint|ms office|অফিস/.test(q)) return INFO.office;
+    if (/skill|dokkhota|parar|ki ki pare|দক্ষতা|স্কিল|কি কি পারে/.test(q)) return INFO.skills;
+    if (/diploma|polytechnic|ডিপ্লোমা|পলিটেকনিক/.test(q)) return INFO.diploma;
+    if (/ssc|s\.s\.c|school|এসএসসি|স্কুল/.test(q)) return INFO.ssc;
+    if (/university|nbiu|bsc|cse|batch|বিশ্ববিদ্যালয়|ব্যাচ/.test(q)) return INFO.university;
+    if (/education|study|porashona|cgpa|gpa|result|শিক্ষা|পড়াশোনা|রেজাল্ট/.test(q)) return INFO.education;
+    if (/project|portfolio|website|site|প্রজেক্ট|ওয়েবসাইট|সাইট/.test(q)) return INFO.projects;
+    if (/cv|resume|download|সিভি|রেজুমে|ডাউনলোড/.test(q)) return INFO.cv;
+    if (/whatsapp|phone|call|number|mobile|jogajog|ফোন|নম্বর|যোগাযোগ|কল/.test(q)) return INFO.phone;
+    if (/email|mail|gmail|ইমেইল|মেইল/.test(q)) return INFO.email;
+    if (/contact|যোগাযোগ/.test(q)) return INFO.contact;
+    if (/gallery|photo|picture|chobi|ছবি|গ্যালারি/.test(q)) return INFO.gallery;
+    if (/location|map|address|where|thikana|kothay|rajshahi|sun child|ঠিকানা|কোথায়|ম্যাপ|রাজশাহী|থাকে/.test(q)) return INFO.location;
+    if (/page|menu|navigate|kivabe|কীভাবে|পেজ/.test(q)) return INFO.navigation;
+    if (/job|work|operator|chakri|pesha|চাকরি|পেশা|কাজ করে/.test(q)) return INFO.job;
+    if (/nam ki|name|ke tumi|who|porichoy|নাম|কে|পরিচয়/.test(q)) return INFO.name;
+    if (/about|সম্পর্কে/.test(q)) return INFO.about;
+    if (/hi|hello|hey|assalamu|salam|হাই|হ্যালো|সালাম/.test(q)) return INFO.greeting;
     return INFO.fallback;
   }
 
@@ -50,7 +95,7 @@
       '<button type="button" class="ai-agent-close" aria-label="Close AI Agent chat">×</button></header>' +
       '<div class="ai-agent-messages" aria-live="polite"></div>' +
       '<div class="ai-agent-chips">' +
-        ["Skills", "Education", "Projects", "Contact", "CV", "Location"].map(function (t) {
+        ["Who is Rafi?", "Job", "Education", "Skills", "Typing speed", "Projects", "Behance", "CV", "Contact", "Phone", "Email", "Location / Map", "Socials", "Gallery", "Certificate", "Hire Rafi"].map(function (t) {
           return '<button type="button" class="ai-agent-chip" data-q="' + t + '">' + t + "</button>";
         }).join("") +
       "</div>" +
