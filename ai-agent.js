@@ -82,15 +82,18 @@
       .replace(/(^|[\s:])(\/[a-z][a-z0-9\-\/#]*)/g, '$1<a href="$2">$2</a>');
   }
 
+  var scriptEl = document.currentScript;
+  var base = scriptEl && scriptEl.src ? scriptEl.src.replace(/\/ai-agent\.js.*$/, "") : "";
+  var photo = base + "/cv-profile-photo.jpg";
   var root = document.createElement("div");
   root.className = "ai-agent-root";
   root.innerHTML =
     '<button type="button" class="ai-agent-button" aria-label="Open AI Agent chat" aria-expanded="false">' +
-      '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg>' +
+      '<img class="ai-agent-photo" src="' + photo + '" alt="" aria-hidden="true">' +
+      '<span class="ai-agent-robot-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/><path d="M9.5 16.5h5"/></svg></span>' +
       '<span class="ai-agent-dot" aria-hidden="true"></span></button>' +
     '<section class="ai-agent-panel" role="dialog" aria-label="AI Agent chat" hidden>' +
-      '<header class="ai-agent-head"><span class="ai-agent-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8.5" width="16" height="11" rx="3"/><path d="M12 8.5V4.5M8.5 4.5h7"/><circle cx="9" cy="13.5" r=".6" fill="currentColor"/><circle cx="15" cy="13.5" r=".6" fill="currentColor"/><path d="M9.5 16.8h5"/></svg></span>' +
+      '<header class="ai-agent-head"><span class="ai-agent-head-icon" aria-hidden="true"><img class="ai-agent-head-photo" src="' + photo + '" alt=""></span>' +
       '<span class="ai-agent-head-text"><strong>AI Agent</strong><small>Ask about Rafi</small></span>' +
       '<button type="button" class="ai-agent-close" aria-label="Close AI Agent chat">×</button></header>' +
       '<div class="ai-agent-messages" aria-live="polite"></div>' +
@@ -99,7 +102,8 @@
           return '<button type="button" class="ai-agent-chip" data-q="' + t + '">' + t + "</button>";
         }).join("") +
       "</div>" +
-      '<form class="ai-agent-form"><input type="text" class="ai-agent-input" placeholder="Type your question…" aria-label="Type your question" autocomplete="off">' +
+      '<form class="ai-agent-form"><input type="text" class="ai-agent-input" placeholder="Type or speak your question…" aria-label="Type your question" autocomplete="off">' +
+      '<button type="button" class="ai-agent-mic" aria-label="Speak your question (microphone)" title="Speak / বলুন"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' +
       '<button type="submit" class="ai-agent-send" aria-label="Send"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></button></form>' +
     "</section>";
   document.body.appendChild(root);
@@ -120,7 +124,12 @@
   function ask(q) {
     if (!q.trim()) return;
     addMsg(q, "user");
-    setTimeout(function () { addMsg(answer(q), "bot"); }, 250);
+    var typing = document.createElement("div");
+    typing.className = "ai-agent-msg ai-agent-msg-bot ai-agent-typing";
+    typing.innerHTML = "<i></i><i></i><i></i>";
+    msgs.appendChild(typing);
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(function () { typing.remove(); addMsg(answer(q), "bot"); }, 650);
   }
   function toggle(open) {
     var willOpen = typeof open === "boolean" ? open : panel.hidden;
@@ -142,5 +151,67 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !panel.hidden) toggle(false);
+  });
+
+  /* Microphone: Web Speech API, Bangla first */
+  var micBtn = root.querySelector(".ai-agent-mic");
+  var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null, listening = false;
+  function micStop() {
+    listening = false;
+    micBtn.classList.remove("ai-agent-mic-listening");
+    micBtn.setAttribute("aria-pressed", "false");
+  }
+  micBtn.setAttribute("aria-pressed", "false");
+  micBtn.addEventListener("click", function () {
+    if (listening && recognition) { recognition.stop(); return; }
+    if (!Recognition) {
+      addMsg("দুঃখিত বস, এই ব্রাউজারে মাইক্রোফোনে কথা বলার সুবিধা নেই। Chrome ব্রাউজারে চেষ্টা করুন, অথবা লিখে জিজ্ঞেস করুন।", "bot");
+      return;
+    }
+    if (!window.isSecureContext) {
+      addMsg("মাইক্রোফোন চালু করতে HTTPS লাগবে বস। সাইটের https লিংক থেকে খুলে আবার চেষ্টা করুন।", "bot");
+      return;
+    }
+    recognition = new Recognition();
+    recognition.lang = "bn-BD";
+    recognition.interimResults = true;
+    recognition.continuous = false;
+    recognition.maxAlternatives = 1;
+    var finalText = "";
+    recognition.onstart = function () {
+      listening = true;
+      micBtn.classList.add("ai-agent-mic-listening");
+      micBtn.setAttribute("aria-pressed", "true");
+      input.placeholder = "শুনছি… বলুন / Listening…";
+    };
+    recognition.onresult = function (e) {
+      var interim = "";
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+        else interim += e.results[i][0].transcript;
+      }
+      input.value = (finalText + interim).trim();
+    };
+    recognition.onerror = function (e) {
+      micStop();
+      input.placeholder = "Type or speak your question…";
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        addMsg("মাইক্রোফোনের অনুমতি পাইনি বস। ব্রাউজারের ঠিকানার পাশের তালা/সেটিংস থেকে Microphone Allow করে আবার চেষ্টা করুন।", "bot");
+      } else if (e.error === "no-speech") {
+        addMsg("কোনো কথা শুনতে পাইনি বস, আবার মাইক বাটনে চাপ দিয়ে বলুন।", "bot");
+      } else if (e.error === "language-not-supported") {
+        try { recognition.lang = "en-US"; recognition.start(); } catch (err) {}
+      } else if (e.error !== "aborted") {
+        addMsg("মাইক্রোফোনে সমস্যা হলো বস, আবার চেষ্টা করুন অথবা লিখে জিজ্ঞেস করুন।", "bot");
+      }
+    };
+    recognition.onend = function () {
+      micStop();
+      input.placeholder = "Type or speak your question…";
+      var q = input.value.trim();
+      if (q) { ask(q); input.value = ""; }
+    };
+    try { recognition.start(); } catch (err) { micStop(); }
   });
 })();
