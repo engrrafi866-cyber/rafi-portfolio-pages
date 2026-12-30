@@ -21,7 +21,7 @@
     projects: "Projects: 1) Graphic Design — Behance. 2) AI Coding in Google Colab — three-month attachment at BDSET, Hi-Tech Park, Rajshahi. 3) This Portfolio website. Details: /projects/",
     behance: "Graphic Design work is on Behance: https://www.behance.net/rafi66",
     colab: "AI Coding in Google Colab project, done during a three-month attachment at BDSET, Hi-Tech Park, Rajshahi (2026). GitHub: https://github.com/engrrafi866-cyber/Project",
-    website: "This portfolio website was built by Rafi to present his education, skills, projects and CV. Pages: Home, About, Education, Skills, Projects, Gallery, CV / Resume, Contact.",
+    website: "This portfolio website was built by Rafi to present his education, skills, projects and CV. Pages: Home, About, Education, Skills, Projects, Gallery, Videos, CV / Resume, Contact.",
     cv: "View or download Rafi's CV here: /cv-resume/ — white page, print-ready, with Download CV PDF button.",
     contact: "Contact: WhatsApp / phone 01708341448, email engrrafi866@gmail.com, Rajshahi, Bangladesh. WhatsApp: https://wa.me/8801708341448 · Page: /contact/",
     phone: "Phone / WhatsApp number: 01708341448 (call or WhatsApp). https://wa.me/8801708341448",
@@ -30,11 +30,12 @@
     socials: "Social profiles: LinkedIn https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/ · Behance https://www.behance.net/rafi66 · GitHub https://github.com/engrrafi866-cyber · YouTube https://www.youtube.com/@rs-866 · WhatsApp https://wa.me/8801708341448",
     github: "GitHub: https://github.com/engrrafi866-cyber",
     linkedin: "LinkedIn: https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/",
-    youtube: "YouTube: https://www.youtube.com/@rs-866",
+    youtube: "Rafi's YouTube channel R S (@rs-866): https://www.youtube.com/@rs-866 — watch all his videos with thumbnails on this site: /videos/",
+    videos: "All of Rafi's YouTube videos (Bangla animated stories, drama, comedy, motivational & mystery) are on the Videos page: /videos/ — channel: https://www.youtube.com/@rs-866",
     gallery: "Photos and moments are in the gallery: /gallery/",
     certificate: "Volunteer at the 20th Apex Astro-Olympiad 2025 (Bangladesh Astronomical Association) — Certificate of Excellence in Volunteering is linked on his CV: /cv-resume/",
     references: "References (on CV): Abdur Rashid, Ex-Chief Instructor, Rajshahi Polytechnic Institute; Fazlul Huq, Instructor, Rajshahi Polytechnic Institute. Details: /cv-resume/",
-    navigation: "Site pages: Home / · About /about/ · Education /about/#education · Skills /skills/ · Projects /projects/ · Gallery /gallery/ · CV /cv-resume/ · Contact /contact/",
+    navigation: "Site pages: Home / · About /about/ · Education /about/#education · Skills /skills/ · Projects /projects/ · Gallery /gallery/ · Videos /videos/ · CV /cv-resume/ · Contact /contact/",
     thanks: "You're welcome! আর কিছু জানতে চাইলে জিজ্ঞেস করুন, অথবা WhatsApp করুন: https://wa.me/8801708341448",
     experience: "Experience / training: three-month Industrial Attachment at BDSET, Hi-Tech Park, Rajshahi (2026) — AI coding in Google Colab, achieved good results. Also Computer Operator work skills: documentation, office operations, IT support. Details: /projects/ and /cv-resume/",
     salary: "Salary / payment is best discussed directly with Rafi depending on the work. WhatsApp: https://wa.me/8801708341448 · Email: engrrafi866@gmail.com",
@@ -61,7 +62,7 @@
     ["behance", /behance|বিহ্যান্স/],
     ["github", /github|গিটহাব/],
     ["linkedin", /linkedin|লিংকডইন/],
-    ["youtube", /youtube|ইউটিউব|channel|চ্যানেল/],
+    ["videos", /video|ভিডিও|watch|দেখতে|youtube|ইউটিউব|channel|চ্যানেল|natok|নাটক|golpo|গল্পের ভিডিও/],
     ["socials", /social|facebook|profile|সোশ্যাল|প্রোফাইল|online|link gulo|লিংক/],
     ["colab", /colab|ai coding|কোল্যাব/],
     ["typing", /typing|wpm|টাইপিং|টাইপ|speed|গতি/],
@@ -147,7 +148,7 @@
       '<button type="button" class="ai-agent-confirm-no">না</button></div>' +
       '<div class="ai-agent-messages" aria-live="polite"></div>' +
       '<div class="ai-agent-chips">' +
-        ["Who is Rafi? / রাফি কে?", "Skills / দক্ষতা", "Education / শিক্ষা", "Projects / প্রজেক্ট", "Experience / অভিজ্ঞতা", "Hire / Contact", "CV Download", "Where is he from? / ঠিকানা", "Typing speed", "Design work / Behance", "Certificate", "References", "Phone / WhatsApp", "Email", "Socials", "Gallery / ছবি"].map(function (t) {
+        ["Who is Rafi? / রাফি কে?", "Skills / দক্ষতা", "Education / শিক্ষা", "Projects / প্রজেক্ট", "Experience / অভিজ্ঞতা", "Hire / Contact", "CV Download", "Where is he from? / ঠিকানা", "Typing speed", "Design work / Behance", "Certificate", "References", "Phone / WhatsApp", "Email", "Socials", "Gallery / ছবি", "Videos / ভিডিও"].map(function (t) {
           return '<button type="button" class="ai-agent-chip" data-q="' + t + '">' + t + "</button>";
         }).join("") +
       "</div>" +
