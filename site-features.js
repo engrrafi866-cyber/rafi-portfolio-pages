@@ -115,7 +115,7 @@
     window.requestAnimationFrame(() => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      progress.style.width = `${ratio * 100}%`;
+      progress.style.transform = `scaleX(${ratio})`;
       toTop.classList.toggle("is-visible", window.scrollY > 560);
       ticking = false;
     });
@@ -151,14 +151,29 @@
 
     // Spotlight glow that follows the pointer on glass cards
     if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+      let spotlightCard = null;
+      let spotlightRect = null;
+      let spotlightFrame = 0;
+      let lastPointer = null;
       document.addEventListener("pointermove", (event) => {
-        const card = event.target.closest
-          ? event.target.closest(".category-card, .project-card, .education-card, .info-card")
-          : null;
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-        card.style.setProperty("--my", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+        lastPointer = event;
+        if (spotlightFrame) return;
+        spotlightFrame = window.requestAnimationFrame(() => {
+          spotlightFrame = 0;
+          const ev = lastPointer;
+          if (!ev) return;
+          const card = ev.target.closest
+            ? ev.target.closest(".category-card, .project-card, .education-card, .info-card")
+            : null;
+          if (!card) { spotlightCard = null; spotlightRect = null; return; }
+          if (card !== spotlightCard) {
+            spotlightCard = card;
+            spotlightRect = card.getBoundingClientRect();
+          }
+          const rect = spotlightRect;
+          card.style.setProperty("--mx", `${((ev.clientX - rect.left) / rect.width) * 100}%`);
+          card.style.setProperty("--my", `${((ev.clientY - rect.top) / rect.height) * 100}%`);
+        });
       }, { passive: true });
     }
   }
