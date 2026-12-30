@@ -130,16 +130,16 @@
 
   var scriptEl = document.currentScript;
   var base = scriptEl && scriptEl.src ? scriptEl.src.replace(/\/ai-agent\.js.*$/, "") : "";
-  var photo = base + "/cv-profile-photo.jpg";
+  var photo = base + "/cv-profile-photo.jpg?v=original";
   var root = document.createElement("div");
   root.className = "ai-agent-root";
   root.innerHTML =
     '<button type="button" class="ai-agent-button" aria-label="Open AI Agent chat" aria-expanded="false">' +
-      '<img class="ai-agent-photo" src="' + photo + '" alt="" aria-hidden="true">' +
+      '<img class="ai-agent-photo" width="240" height="321" decoding="async" src="' + photo + '" alt="" aria-hidden="true">' +
       '<span class="ai-agent-chat-bubble" aria-hidden="true"><i></i><i></i><i></i></span>' +
       '<span class="ai-agent-dot" aria-hidden="true"></span></button>' +
     '<section class="ai-agent-panel" role="dialog" aria-label="AI Agent chat" hidden>' +
-      '<header class="ai-agent-head"><span class="ai-agent-head-icon" aria-hidden="true"><img class="ai-agent-head-photo" src="' + photo + '" alt=""></span>' +
+      '<header class="ai-agent-head"><span class="ai-agent-head-icon" aria-hidden="true"><img class="ai-agent-head-photo" width="240" height="321" decoding="async" src="' + photo + '" alt=""></span>' +
       '<span class="ai-agent-head-text"><strong>রাফির এজেন্ট</strong><small><span class="ai-agent-online-dot" aria-hidden="true"></span>এখন অনলাইনে আছে</small></span>' +
       '<button type="button" class="ai-agent-delete" aria-label="Delete chat / চ্যাট মুছুন" title="Delete chat / চ্যাট মুছুন"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7M10 11v6M14 11v6"/></svg></button>' +
       '<button type="button" class="ai-agent-close" aria-label="Close AI Agent chat">×</button></header>' +
