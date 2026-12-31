@@ -35,12 +35,19 @@
     var enterBtn = backdrop.querySelector(".ny-popup-enter");
     if (closeBtn) closeBtn.focus();
 
+    var closed = false;
     function close() {
+      if (closed) return;
+      closed = true;
       backdrop.classList.remove("ny-popup-open");
+      backdrop.style.pointerEvents = "none";
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      // Tell the notice marquee (and anything else) to resume sliding.
+      try { window.dispatchEvent(new Event("ny-popup-closed")); } catch (e) {}
       setTimeout(function () {
         if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+        try { window.dispatchEvent(new Event("ny-popup-closed")); } catch (e) {}
       }, 320);
     }
     function onKey(ev) {
