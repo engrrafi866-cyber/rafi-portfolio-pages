@@ -17,10 +17,10 @@
     var backdrop = document.createElement("div");
     backdrop.className = "ny-popup-backdrop";
     backdrop.innerHTML =
-      '<div class="ny-popup" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 — শুভ নববর্ষ, রাফির পক্ষ থেকে শুভেচ্ছা">' +
-        '<button type="button" class="ny-popup-close" aria-label="বন্ধ করুন (Close)">&times;</button>' +
+      '<div class="ny-popup" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 — best wishes from Rafi">' +
+        '<button type="button" class="ny-popup-close" aria-label="Close">&times;</button>' +
         '<img class="ny-popup-img" src="' + imgSrc + '" alt="Happy New Year 2027 — Sending you my best wishes for an amazing year. From Rafi" />' +
-        '<button type="button" class="ny-popup-enter">সাইটে প্রবেশ করুন &rarr;</button>' +
+        '<button type="button" class="ny-popup-enter">Enter the site &rarr;</button>' +
       "</div>";
 
     var prevOverflow = document.body.style.overflow;
