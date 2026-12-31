@@ -4,7 +4,7 @@
   window.__rafiAiAgent = true;
 
   var INFO = {
-    greeting: "Hi! I'm Rafi's AI agent. Ask me anything about Rafi or this website — skills, education, projects, CV, contact, location, socials. বাংলায় বা Roman Bangla-তেও জিজ্ঞেস করতে পারেন।",
+    greeting: "Hi! আমি রাফির AI এজেন্ট। রাফি বা এই সাইট নিয়ে যেকোনো প্রশ্ন করুন, বাংলা বা Roman Bangla-তেও চলবে।",
     name: "His name is Rafi Ahammed Ullas (রাফি আহমেদ উল্লাস), from Rajshahi, Bangladesh. More: /about/",
     about: "Rafi Ahammed Ullas is a Computer Operator studying BSc in Engineering, Department of CSE, Batch 28, North Bengal International University (NBIU), Rajshahi. Detail-oriented, with a Diploma in Computer Technology. Open to Computer Operator opportunities. More: /about/",
     job: "Rafi is a Computer Operator and is open to Computer Operator / IT Support opportunities. Contact: WhatsApp 01708341448 · /contact/",
