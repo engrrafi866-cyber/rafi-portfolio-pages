@@ -230,7 +230,7 @@
     root.classList.toggle("ai-agent-open", willOpen);
     if (!willOpen && listening && recognition) { try { recognition.stop(); } catch (err) {} }
     if (willOpen && !greeted) { greeted = true; addMsg(INFO.greeting, "bot"); }
-    if (willOpen) msgs.scrollTop = msgs.scrollHeight;
+    if (willOpen) msgs.scrollTop = history.length <= 1 ? 0 : msgs.scrollHeight;
     if (willOpen) setTimeout(function () { input.focus(); }, 60);
   }
   /* Start firmly closed */
