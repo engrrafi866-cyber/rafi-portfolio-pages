@@ -1,6 +1,19 @@
-DirectoryIndex index.html index.htm index.php
-Options -MultiViews
+DirectoryIndex index.html index.htm
+Options -Indexes -MultiViews -ExecCGI -Includes
+ServerSignature Off
 RewriteEngine On
+
+# Force HTTPS.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block sensitive / source files from ever being served.
+<FilesMatch "(^\.ht|\.env.*|\.git.*|\.map$|\.log$|\.sql$|\.bak$|\.old$|\.swp$|~$|package(-lock)?\.json$|composer\.(json|lock)$|\.php\d?$|\.phtml$|\.cgi$|\.pl$|\.py$|\.sh$)">
+  Require all denied
+</FilesMatch>
+RewriteRule (^|/)\.(git|env|svn|hg)(/|$) - [F,L]
+RewriteRule (^|/)(node_modules|vendor)(/|$) - [F,L]
 
 # Resolve clean paths such as /cv-resume to their generated directory page.
 RewriteCond %{REQUEST_FILENAME} !-f
@@ -10,6 +23,21 @@ RewriteRule ^(.+?)/?$ $1/index.html [L]
 
 # Keep the portfolio available if a stale or unsupported path is requested.
 ErrorDocument 404 /index.html
+
+# --- Security headers (same policy as Vercel) ---
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self' data:; media-src 'self'; manifest-src 'self'; worker-src 'none'; connect-src 'self' https://abacus.jasoncameron.dev; frame-src https://www.google.com https://maps.google.com; upgrade-insecure-requests"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(self), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), usb=(), xr-spatial-tracking=()"
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
 
 # --- Performance: gzip compression + long cache for static assets ---
 <IfModule mod_deflate.c>
