@@ -16,10 +16,11 @@
 
     var backdrop = document.createElement("div");
     backdrop.className = "ny-popup-backdrop";
+    backdrop.setAttribute("style", "position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:12px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;box-shadow:none;opacity:1;transition:none");
     backdrop.innerHTML =
-      '<div class="ny-popup" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 — best wishes from Rafi">' +
-        '<button type="button" class="ny-popup-close" aria-label="Close">&times;</button>' +
-        '<img class="ny-popup-img" src="' + imgSrc + '" alt="Happy New Year 2027 — Sending you my best wishes for an amazing year. From Rafi" />' +
+      '<div class="ny-popup" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 — best wishes from Rafi" style="position:relative;width:min(520px,100%);max-height:calc(100dvh - 24px);margin:auto;padding:0;background:transparent;border:none;outline:none;border-radius:0;box-shadow:none;transform:none">' +
+        '<button type="button" class="ny-popup-close" aria-label="Close" style="position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;padding:0;border:none;outline:none;border-radius:0;background:transparent;box-shadow:none;color:#fff;font-size:32px;line-height:1;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.8)">&times;</button>' +
+        '<img class="ny-popup-img" src="' + imgSrc + '" alt="Happy New Year 2027 — Sending you my best wishes for an amazing year. From Rafi" style="display:block;width:100%;height:auto;max-height:calc(100dvh - 24px);margin:0 auto;object-fit:contain;object-position:center;border:none;outline:none;border-radius:0;box-shadow:none;background:transparent;transform:none" />' +
       "</div>";
 
     var prevOverflow = document.body.style.overflow;
@@ -31,7 +32,6 @@
     });
 
     var closeBtn = backdrop.querySelector(".ny-popup-close");
-    if (closeBtn) closeBtn.focus();
 
     var closed = false;
     function close() {
