@@ -1,6 +1,6 @@
 DirectoryIndex index.html index.htm
-Options -Indexes -MultiViews -ExecCGI -Includes
-ServerSignature Off
+# Options -Indexes -MultiViews -ExecCGI -Includes
+# ServerSignature Off
 RewriteEngine On
 
 # Force HTTPS.
