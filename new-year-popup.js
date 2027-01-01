@@ -1,5 +1,5 @@
 /* Happy New Year 2027 popup — shows on every homepage load/refresh on the homepage.
-   Dismiss with the X button, backdrop click, Esc key, or the Enter Site button. */
+   Only the picture and X close button are visible. Dismiss with X, backdrop click, Esc, wheel or touch. */
 (function () {
 
   // Homepage only: "/" on Vercel/InfinityFree, "/rafi-portfolio/" on GitHub Pages.
@@ -20,7 +20,6 @@
       '<div class="ny-popup" role="dialog" aria-modal="true" aria-label="Happy New Year 2027 — best wishes from Rafi">' +
         '<button type="button" class="ny-popup-close" aria-label="Close">&times;</button>' +
         '<img class="ny-popup-img" src="' + imgSrc + '" alt="Happy New Year 2027 — Sending you my best wishes for an amazing year. From Rafi" />' +
-        '<button type="button" class="ny-popup-enter">Enter the site &rarr;</button>' +
       "</div>";
 
     var prevOverflow = document.body.style.overflow;
@@ -32,7 +31,6 @@
     });
 
     var closeBtn = backdrop.querySelector(".ny-popup-close");
-    var enterBtn = backdrop.querySelector(".ny-popup-enter");
     if (closeBtn) closeBtn.focus();
 
     var closed = false;
@@ -54,7 +52,6 @@
       if (ev.key === "Escape") close();
     }
     closeBtn.addEventListener("click", close);
-    enterBtn.addEventListener("click", close);
     // Mouse wheel / touch scroll dismisses the popup so scrolling never feels trapped.
     backdrop.addEventListener("wheel", close, { passive: true });
     backdrop.addEventListener("touchmove", close, { passive: true });
