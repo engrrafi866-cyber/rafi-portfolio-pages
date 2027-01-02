@@ -31,7 +31,7 @@
     github: "GitHub: https://github.com/engrrafi866-cyber",
     linkedin: "LinkedIn: https://www.linkedin.com/in/rafi-ahammed-ullas-ab794a434/",
     youtube: "Rafi's YouTube channel R S (@rs-866): https://www.youtube.com/@rs-866 — watch all his videos with thumbnails on this site: /videos/",
-    videos: "All 32 of Rafi's YouTube videos and Shorts (Bangla animated stories, drama, comedy, motivational & mystery) are on the Videos page: /videos/ — channel: https://www.youtube.com/@rs-866",
+    videos: "All 33 of Rafi's YouTube videos and Shorts (Bangla animated stories, drama, comedy, motivational & mystery) are on the Videos page: /videos/ — channel: https://www.youtube.com/@rs-866",
     gallery: "Photos and moments are in the gallery: /gallery/",
     certificate: "Volunteer at the 20th Apex Astro-Olympiad 2025 (Bangladesh Astronomical Association) — Certificate of Excellence in Volunteering is linked on his CV: /cv-resume/",
     references: "References (on CV): Abdur Rashid, Ex-Chief Instructor, Rajshahi Polytechnic Institute; Fazlul Huq, Instructor, Rajshahi Polytechnic Institute. Details: /cv-resume/",
