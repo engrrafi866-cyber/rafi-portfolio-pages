@@ -33,7 +33,7 @@
 
   // 3D tilt on cards + hero photo parallax (pointer, desktop)
   if (!mobile && window.matchMedia("(pointer: fine)").matches) {
-    var tiltSel = ".home-button-card,.stat-card,.project-card,.video-card,.info-card,.contact-card,.education-card,.identity-photo";
+    var tiltSel = .home-button-card,.stat-card,.video-card,.info-card,.contact-card,.education-card,.identity-photo";
     document.querySelectorAll(tiltSel).forEach(function (el) {
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect();
